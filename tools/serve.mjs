@@ -3,31 +3,53 @@ import { createServer } from 'node:http';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
+import { coverAssets } from './cover-assets.mjs';
+
 const index = new URL('../index.html', import.meta.url);
+let coverAssetList;
+const loadCoverAssets=()=>coverAssetList??=coverAssets();
 
 export function createLocalServer() {
   return createServer(async (req, res) => {
     const path = (req.url ?? '').split('?')[0];
-    if (path !== '/' && path !== '/index.html') {
-      res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
-      return res.end('Página não encontrada.');
+    let resource;
+    const isIndex=path==='/'||path==='/index.html';
+    if(isIndex){
+      resource={file:index,type:'text/html; charset=utf-8'};
+    }else{
+      if(path!=='/cover-worker.js'&&!path.startsWith('/cover-model/')){
+        res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8'});
+        return res.end('Página não encontrada.');
+      }
+      try{
+        resource=(await loadCoverAssets()).get(path);
+      }catch{
+        res.writeHead(503,{'Content-Type':'text/plain; charset=utf-8'});
+        return res.end('Modelo local indisponível. Instale as dependências e rode npm start.');
+      }
+      if(!resource){
+        res.writeHead(404,{'Content-Type':'text/plain; charset=utf-8'});
+        return res.end('Página não encontrada.');
+      }
     }
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       res.writeHead(405, { Allow: 'GET, HEAD' });
       return res.end();
     }
     try {
-      const html = await readFile(index);
+      const data = await readFile(resource.file);
       res.writeHead(200, {
-        'Content-Type': 'text/html; charset=utf-8',
-        'Content-Length': html.byteLength,
+        'Content-Type': resource.type,
+        'Content-Length': data.byteLength,
         'Cache-Control': 'no-store',
         'X-Content-Type-Options': 'nosniff'
       });
-      res.end(req.method === 'HEAD' ? undefined : html);
+      res.end(req.method === 'HEAD' ? undefined : data);
     } catch {
       res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' });
-      res.end('Não foi possível carregar index.html. Rode npm run build e tente novamente.');
+      res.end(isIndex
+        ? 'Não foi possível carregar index.html. Rode npm run build e tente novamente.'
+        : 'Não foi possível carregar o Cover beta. Rode npm start para gerar o Worker e conferir o modelo local.');
     }
   });
 }

@@ -3,44 +3,48 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Transforme �udio com uma textura retr� inspirada nos consoles de 16 bits. Tudo no navegador.">
-<title>RetroBit Lab - �udio com textura de videogame</title>
+<meta name="description" content="Transforme áudio com uma textura retrô inspirada nos consoles de 16 bits. Tudo no navegador.">
+<title>RetroBit Lab — Áudio com textura de videogame</title>
 <style>
 :root{color-scheme:dark;--bg:#0d101c;--panel:#171b2b;--line:#343a52;--paper:#f5f3ff;--muted:#bbbfd4;--hot:#c4ff79;--pink:#ffa6d7;--cyan:#8cdfeb;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 8%,#252039 0,transparent 43%),var(--bg);color:var(--paper)}main{max-width:1100px;margin:auto;padding:34px clamp(16px,5vw,60px)}.mono,.eyebrow,.tag,output,footer{font-family:ui-monospace,Consolas,monospace}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800}.brand{letter-spacing:-.045em;font-size:1.3rem}.brand i{font-style:normal;color:var(--hot)}.tag{border:1px solid #425737;padding:7px 10px;font-size:.72rem;color:var(--hot);letter-spacing:.11em}.hero{display:grid;grid-template-columns:1.5fr .9fr;align-items:center;gap:24px;padding:54px 0 39px}.eyebrow{text-transform:uppercase;color:var(--cyan);letter-spacing:.14em;font-size:.76rem;font-weight:800}h1{font-size:clamp(2.35rem,6.7vw,5.35rem);line-height:.97;letter-spacing:-.075em;margin:12px 0 14px}h1 span{color:var(--hot)}p{line-height:1.55}.hero p{margin:0;color:var(--muted);max-width:44ch}.signal{height:144px;border:1px solid var(--line);padding:16px;border-radius:12px;background-color:#111423;background-image:linear-gradient(#a3b6ef12 1px, transparent 1px),linear-gradient(90deg,#a3b6ef12 1px,transparent 1px);background-size:16px 16px;display:flex;flex-direction:column;justify-content:space-between}.signal small{color:var(--muted)}canvas{width:100%;height:84px;display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:clamp(15px,3vw,25px);min-width:0}.card h2{margin:4px 0 12px;letter-spacing:-.04em;font-size:1.3rem}.drop{min-height:119px;display:grid;place-items:center;text-align:center;align-content:center;gap:6px;border:1px dashed #667596;border-radius:9px;padding:12px;background:#111522;cursor:pointer}.drop:hover,.drop.over,.drop:focus-within{border-color:var(--cyan);background:#202742}.drop span{color:var(--muted);font-size:.82rem}button,.btn{display:inline-flex;justify-content:center;align-items:center;font:inherit;font-size:.92rem;font-weight:750;color:var(--paper);background:#262c40;border:1px solid #535b77;border-radius:8px;padding:10px 13px;cursor:pointer;text-decoration:none;min-height:43px}.btn[hidden]{display:none}button:disabled{opacity:.48;cursor:not-allowed}.primary{background:var(--hot);border-color:var(--hot);color:#121a0f}button:hover:not(:disabled),.btn:hover{filter:brightness(1.14)}:where(button,a,input,.drop):focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.meta{color:var(--muted);min-height:1.5em;overflow-wrap:anywhere;font-size:.86rem;margin-bottom:0}.presets{display:flex;gap:7px;flex-wrap:wrap}.presets button{flex:1;white-space:nowrap}.presets [aria-pressed=true]{border-color:var(--pink);color:var(--pink);background:#38283d}.focus-control{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:.9rem;font-weight:700}.focus-control select{min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:#111522;color:var(--paper);font:inherit}.slider{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.9rem;margin-top:12px}output{color:var(--hot)}input[type=range]{display:block;width:100%;margin:8px 0 0;accent-color:var(--hot)}.result{margin-top:16px}.players{display:grid;grid-template-columns:1fr 1fr;gap:12px}.player{min-width:0;background:#101422;padding:12px;border-radius:9px}.player p{margin:0 0 8px;font-size:.87rem;color:var(--muted)}audio{width:100%;display:block}audio[hidden]{display:none}.status{margin:12px 0 0;min-height:1.5em;font-size:.9rem;color:var(--muted)}.status.error{color:#ffb2bb}footer{margin-top:25px;color:var(--muted);font-size:.74rem;line-height:1.6}footer p{margin:5px 0}@media(max-width:710px){.hero,.grid,.players{grid-template-columns:1fr}.hero{padding:38px 0 25px;gap:18px}.signal{height:106px}canvas{height:56px}}@media(max-width:365px){.presets button{font-size:.78rem;padding-inline:8px}}[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <main>
-  <header class="bar"><div class="brand">? RetroBit<i>Lab</i></div><div class="tag">SEM UPLOAD</div></header>
+  <header class="bar"><div class="brand">▦ RetroBit<i>Lab</i></div><div class="tag">SEM UPLOAD</div></header>
   <section class="hero">
-    <div><div class="eyebrow">Laborat�rio de �udio</div><h1>Som novo.<br><span>Era 16-bit.</span></h1><p>Recrie a melodia com som de videogame ou aplique uma textura retr� � grava��o. Compare com o original e exporte em WAV.</p></div>
+    <div><div class="eyebrow">Laboratório de áudio</div><h1>Som novo.<br><span>Era 16-bit.</span></h1><p>Recrie a melodia com som de videogame ou aplique uma textura retrô à gravação. Compare com o original e exporte em WAV.</p></div>
     <div class="signal"><small class="mono">MONITOR DE SINAL</small><canvas id="wave" width="600" height="180" aria-hidden="true"></canvas></div>
   </section>
   <div class="grid">
     <section class="card" aria-labelledby="input-title">
-      <div class="eyebrow" aria-hidden="true">01 / Entrada</div><h2 id="input-title">Carregue um �udio</h2>
-      <label class="drop" id="drop"><strong>Escolha ou arraste um arquivo</strong><span>WAV, MP3, OGG e outros formatos compat�veis com o navegador</span><input class="sr" id="file" type="file" accept="audio/*,.ogg,.wav,.mp3,.m4a,.flac,.aac,.opus"></label>
-      <div class="actions"><button id="demo" type="button">Testar com �udio demo</button></div>
-      <p class="meta" id="meta">At� 32 MB e 3 minutos por arquivo.</p>
+      <div class="eyebrow" aria-hidden="true">01 / Entrada</div><h2 id="input-title">Carregue um áudio</h2>
+      <label class="drop" id="drop"><strong>Escolha ou arraste um arquivo</strong><span>WAV, MP3, OGG e outros formatos compatíveis com o navegador</span><input class="sr" id="file" type="file" accept="audio/*,.ogg,.wav,.mp3,.m4a,.flac,.aac,.opus"></label>
+      <div class="actions"><button id="demo" type="button">Testar com áudio demo</button></div>
+      <p class="meta" id="meta">Até 32 MB e 3 minutos por arquivo.</p>
     </section>
     <section class="card" aria-labelledby="fx-title">
       <div class="eyebrow" aria-hidden="true">02 / Efeito</div><h2 id="fx-title">Escolha o estilo</h2>
-      <div id="presets" class="presets" role="group" aria-label="Estilos retr�"></div>
+      <div id="presets" class="presets" role="group" aria-label="Estilos retrô"></div>
       <p id="presetinfo" class="meta"></p>
-      <div id="focus-group" class="focus-control"><label for="lead-focus">Priorizar</label><select id="lead-focus"><option value="auto">Autom�tico</option><option value="treble">Voz / melodia aguda</option></select></div>
-      <div class="slider"><label for="amount">Intensidade</label><output for="amount" id="meter">100%</output></div>
-      <input id="amount" type="range" min="0" max="100" value="100">
-      <div class="actions"><button id="convert" class="primary" type="button" disabled>Gerar vers�o retr�</button></div>
+      <div id="focus-group" class="focus-control"><label for="lead-focus">Priorizar</label><select id="lead-focus"><option value="auto">Automático</option><option value="treble">Voz / melodia aguda</option></select></div>
+      <div id="amount-group"><div class="slider"><label for="amount">Intensidade</label><output for="amount" id="meter">100%</output></div>
+      <input id="amount" type="range" min="0" max="100" value="100"></div>
+      <div id="cover-options" class="focus-control" hidden>
+        <label for="cover-drums"><input id="cover-drums" type="checkbox"> Percussão chip a partir dos ataques detectados</label>
+        <p id="cover-notice" class="meta">Beta · primeiros 45 segundos · requer servidor local. Transcreve notas e cria um arranjo sintetizado; não separa instrumentos. Pode omitir ou acrescentar notas. Não mistura a gravação original.</p>
+      </div>
+      <div class="actions"><button id="convert" class="primary" type="button" disabled>Gerar versão retrô</button></div>
     </section>
   </div>
   <section class="card result" aria-labelledby="out-title">
-    <div class="eyebrow" aria-hidden="true">03 / Sa�da</div><h2 id="out-title">Compare o resultado</h2>
-    <div class="players"><div class="player"><p>Original</p><audio id="original" controls aria-label="�udio original" hidden></audio><small id="orig-empty">Carregue um �udio para ouvir.</small></div>
-    <div class="player"><p>Vers�o retr�</p><audio id="processed" controls aria-label="�udio retr�" hidden></audio><small id="fx-empty">Gere uma vers�o para ouvir.</small></div></div>
+    <div class="eyebrow" aria-hidden="true">03 / Saída</div><h2 id="out-title">Compare o resultado</h2>
+    <div class="players"><div class="player"><p>Original</p><audio id="original" controls aria-label="Áudio original" hidden></audio><small id="orig-empty">Carregue um áudio para ouvir.</small></div>
+    <div class="player"><p>Versão retrô</p><audio id="processed" controls aria-label="Áudio retrô" hidden></audio><small id="fx-empty">Gere uma versão para ouvir.</small></div></div>
     <div class="actions"><a id="save" class="btn primary" hidden>Baixar WAV 16-bit</a></div>
-    <p id="status" class="status" role="status" aria-live="polite">O �udio fica neste dispositivo.</p>
+    <p id="status" class="status" role="status" aria-live="polite">O áudio fica neste dispositivo.</p>
   </section>
-  <footer><p>A recria��o segue uma linha mel�dica por vez. Acordes, vozes e arranjos densos podem gerar notas diferentes da grava��o.</p><p>RetroBit Lab / HTML, CSS e Web Audio</p></footer>
+  <footer><p>A recriação segue uma linha melódica por vez. Acordes, vozes e arranjos densos podem gerar notas diferentes da gravação.</p><p>Cover 8-bit beta cria um arranjo de até 45 segundos com transcrição local. Não oferece separação de instrumentos nem fidelidade garantida.</p><p>RetroBit Lab / HTML, CSS e Web Audio</p></footer>
 </main>
 <script>const DETECT_RATE = 6000;
 const HOP = 120;
@@ -131,7 +135,7 @@ function linkCost(a,b) {
 function detectLead(channels, rate, {focus='auto'}={}) {
   if(!channels.length||!channels[0].length||!Number.isFinite(rate)||rate<DETECT_RATE||
      channels.length>2||channels.some(c=>c.length!==channels[0].length)||
-     !['auto','treble'].includes(focus)) throw new RangeError('�udio inv�lido para detectar a melodia.');
+     !['auto','treble'].includes(focus)) throw new RangeError('Áudio inválido para detectar a melodia.');
   const filtered=prepareLead(channels,rate,focus);
   const count=Math.ceil(filtered.length/HOP), d=new Float64Array(MAX_LAG+2);
   const frames=new Array(count), links=new Array(count);
@@ -164,7 +168,7 @@ function renderChiptune(channels, rate, amount=1, options) {
   if (depth===0) return channels.map(c=>new Float32Array(c));
   const {notes,secondsPerFrame} = detectLead(channels,rate,options);
   if(!notes.some(n=>n!==null)){
-    throw new Error('N�o encontrei uma melodia clara. Tente uma faixa mais simples ou use um dos outros efeitos.');
+    throw new Error('Não encontrei uma melodia clara. Tente uma faixa mais simples ou use um dos outros efeitos.');
   }
   const output = channels.map(c=>new Float32Array(c.length));
   let phase1=0,phase2=0,level=0,tailFreq=440,last=null,age=0;
@@ -187,8 +191,8 @@ function renderChiptune(channels, rate, amount=1, options) {
 const presets = {
   chiptune: { name: 'Recriar melodia', detail: 'Detecta a linha principal e troca seu timbre por sintetizadores de videogame.' },
   console: { name: 'Console 16-bit', rate: 22050, depth: 12, lowpass: 7600, drive: 1.15, stereo: .85, detail: 'Agudos mais suaves e textura leve.' },
-  portable: { name: 'Port�til', rate: 11025, depth: 8, lowpass: 3900, drive: 1.25, stereo: 0, detail: 'Mono, som compacto e granula��o vis�vel.' },
-  arcade: { name: 'Fliperama', rate: 16000, depth: 10, lowpass: 6200, drive: 1.65, stereo: .65, detail: 'Mais impacto e satura��o.' }
+  portable: { name: 'Portátil', rate: 11025, depth: 8, lowpass: 3900, drive: 1.25, stereo: 0, detail: 'Mono, som compacto e granulação visível.' },
+  arcade: { name: 'Fliperama', rate: 16000, depth: 10, lowpass: 6200, drive: 1.65, stereo: .65, detail: 'Mais impacto e saturação.' }
 };
 const mix = (a,b,t) => a+(b-a)*t;
 const cap = (x,l,h) => Math.min(h, Math.max(l,x));
@@ -197,7 +201,7 @@ function renderRetro(channels, sampleRate, key, amount = .8, options) {
   const p = presets[key];
   if (!p || !Number.isFinite(sampleRate) || sampleRate <= 0 || !channels.length ||
       channels.length > 2 || !channels[0].length ||
-      channels.some(c => c.length !== channels[0].length)) throw new RangeError('�udio ou preset inv�lido');
+      channels.some(c => c.length !== channels[0].length)) throw new RangeError('Áudio ou preset inválido');
   amount = cap(Number.isFinite(amount) ? amount : .8, 0, 1);
   if (!amount) return channels.map(c => new Float32Array(c));
   if (key === 'chiptune') return renderChiptune(channels, sampleRate, amount, options);
@@ -227,7 +231,7 @@ function encodeWav16(channels, sampleRate) {
   const n=channels.length, frames=channels[0]?.length;
   if (!frames || n<1 || n>2 || !Number.isInteger(sampleRate) || sampleRate<=0 ||
       channels.some(x=>x.length!==frames) || frames*n*2 > 0xffffffff-36 ||
-      sampleRate*n*2 > 0xffffffff) throw new RangeError('�udio inv�lido para WAV');
+      sampleRate*n*2 > 0xffffffff) throw new RangeError('Áudio inválido para WAV');
   const size=frames*n*2, buf=new ArrayBuffer(44+size), v=new DataView(buf);
   const ascii=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
   ascii(0,'RIFF'); v.setUint32(4,size+36,true); ascii(8,'WAVE'); ascii(12,'fmt ');
@@ -254,6 +258,240 @@ function demo(sampleRate) {
   return [a,b];
 }
 
+const COVER_MAX_SECONDS=45;
+const COVER_MODEL_RATE=22050;
+const coverClamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const coverHz=n=>440*2**((n-69)/12);
+function coverDuration(value){
+  if(!Number.isFinite(value)||value<=0)throw new RangeError('Duração inválida para o Cover beta.');
+  return Math.min(COVER_MAX_SECONDS,value);
+}
+
+// Deterministic area averaging when reducing the rate; linear interpolation otherwise.
+function resampleCoverPCM(pcm,sampleRate){
+  if(!(pcm instanceof Float32Array)||!pcm.length||!Number.isInteger(sampleRate)||sampleRate<1000||sampleRate>384000)
+    throw new RangeError('PCM inválido para o Cover beta.');
+  const length=Math.min(pcm.length,Math.floor(sampleRate*COVER_MAX_SECONDS));
+  const ratio=sampleRate/COVER_MODEL_RATE;
+  const out=new Float32Array(Math.max(1,Math.floor(length/ratio)));
+  for(let i=0;i<out.length;i++){
+    if(ratio>1){
+      const start=i*ratio,end=Math.min(length,(i+1)*ratio);
+      let sum=0;
+      for(let k=Math.floor(start);k<end;k++){
+        if(!Number.isFinite(pcm[k]))throw new RangeError('PCM contém valores inválidos.');
+        sum+=pcm[k]*(Math.min(end,k+1)-Math.max(start,k));
+      }
+      out[i]=sum/(end-start);
+    }else{
+      const position=i*ratio,k=Math.min(length-1,Math.floor(position)),next=Math.min(length-1,k+1);
+      if(!Number.isFinite(pcm[k])||!Number.isFinite(pcm[next]))throw new RangeError('PCM contém valores inválidos.');
+      out[i]=pcm[k]+(pcm[next]-pcm[k])*(position-k);
+    }
+  }
+  return out;
+}
+
+// Optional percussion follows measured attacks, never a generated beat grid.
+function detectCoverTransients(pcm,sampleRate){
+  if(!(pcm instanceof Float32Array)||!Number.isInteger(sampleRate)||sampleRate<1000||sampleRate>384000)
+    throw new RangeError('PCM inválido para detectar ataques.');
+  const length=Math.min(pcm.length,Math.floor(sampleRate*COVER_MAX_SECONDS));
+  const hop=Math.max(1,Math.round(sampleRate*.01)),count=Math.ceil(length/hop);
+  const energy=new Float64Array(count),rise=new Float64Array(count);
+  let maximum=0;
+  for(let j=0;j<count;j++){
+    const start=j*hop,end=Math.min(length,start+hop);
+    let sum=0;
+    for(let i=start;i<end;i++){
+      if(!Number.isFinite(pcm[i]))throw new RangeError('PCM contém valores inválidos.');
+      sum+=pcm[i]*pcm[i];
+    }
+    energy[j]=Math.sqrt(sum/(end-start));
+    rise[j]=Math.max(0,energy[j]-(j?energy[j-1]:0));
+    maximum=Math.max(maximum,rise[j]);
+  }
+  const hits=[];
+  for(let j=0;j<count;j++){
+    if(rise[j]<Math.max(.02,maximum*.18)||rise[j]<(rise[j-1]??0)||rise[j]<=(rise[j+1]??-1))continue;
+    let baseline=0;
+    const first=Math.max(0,j-8);
+    for(let k=first;k<j;k++)baseline+=energy[k];
+    baseline/=Math.max(1,j-first);
+    if(energy[j]<Math.max(.04,baseline*1.7))continue;
+    let peak=j*hop;
+    for(let i=peak+1;i<Math.min(length,(j+1)*hop);i++)if(Math.abs(pcm[i])>Math.abs(pcm[peak]))peak=i;
+    const time=peak/sampleRate;
+    if(!hits.length||time-hits[hits.length-1]>=.07)hits.push(time);
+  }
+  return hits;
+}
+
+function coverAppend(list,n,start,end){
+  if(end<=start)return;
+  const last=list[list.length-1];
+  if(last&&last.source===n.source&&Math.abs(last.end-start)<1e-8){last.end=end;return;}
+  list.push({pitch:n.pitch,start,end,velocity:n.velocity,source:n.source});
+}
+
+// Input notes: {pitch,start,end,velocity}; times are seconds, velocity is 0..1.
+function arrangeCover(notes,duration,{percussion=[]}={}){
+  duration=coverDuration(duration);
+  if(!Array.isArray(notes)||notes.length>16000||!Array.isArray(percussion))throw new RangeError('Notas inválidas para o Cover beta.');
+  const candidates=[];
+  for(let source=0;source<notes.length;source++){
+    const n=notes[source];
+    if(!n||!Number.isInteger(n.pitch)||n.pitch<28||n.pitch>96||
+       !Number.isFinite(n.start)||!Number.isFinite(n.end)||!Number.isFinite(n.velocity))continue;
+    const start=coverClamp(n.start,0,duration),end=coverClamp(n.end,0,duration),velocity=coverClamp(n.velocity,0,1);
+    // Conservative cleanup: discard weak events and especially weak short fragments.
+    if(end-start<.055||velocity<.30||(end-start<.12&&velocity<.42))continue;
+    candidates.push({pitch:n.pitch,start,end,velocity,source});
+  }
+  candidates.sort((a,b)=>a.start-b.start||a.pitch-b.pitch||b.velocity-a.velocity||a.source-b.source);
+  const clean=[],lastPitch=new Map();
+  for(const n of candidates){
+    const previous=lastPitch.get(n.pitch);
+    if(previous&&n.start<previous.end&&n.start-previous.start<=.025){
+      previous.end=Math.max(previous.end,n.end);previous.velocity=Math.max(previous.velocity,n.velocity);continue;
+    }
+    // Preserve later attacks and every positive gap, even for the same pitch.
+    if(previous&&n.start<previous.end)previous.end=n.start;
+    clean.push(n);lastPitch.set(n.pitch,n);
+  }
+  const kept=clean.filter(n=>n.end-n.start>=.025);
+  if(kept.length>3000)throw new Error('Notas demais para um cover claro. Tente um trecho mais simples.');
+  const boundaries=[...new Set([0,duration,...kept.flatMap(n=>[n.start,n.end])])].sort((a,b)=>a-b);
+  const lead=[],accompaniment=[],bass=[];
+  let previousLead=null;
+  for(let j=0;j+1<boundaries.length;j++){
+    const start=boundaries[j],end=boundaries[j+1];
+    const active=kept.filter(n=>n.start<=start&&n.end>start);
+    const low=active.filter(n=>n.pitch<48).sort((a,b)=>b.velocity-a.velocity||a.pitch-b.pitch||a.source-b.source);
+    if(low.length)coverAppend(bass,low[0],start,end);
+    const score=n=>n.velocity+.004*(n.pitch-60)-(previousLead===null?0:.01*Math.min(12,Math.abs(n.pitch-previousLead)));
+    const upper=active.filter(n=>n.pitch>=48).sort((a,b)=>score(b)-score(a)||b.pitch-a.pitch||a.source-b.source);
+    if(!upper.length){previousLead=null;continue;}
+    const main=upper[0];previousLead=main.pitch;coverAppend(lead,main,start,end);
+    const nearby=upper.slice(1).filter(n=>Math.abs(n.pitch-main.pitch)<=19)
+      .sort((a,b)=>Math.abs(a.pitch-main.pitch)-Math.abs(b.pitch-main.pitch)||b.velocity-a.velocity||a.pitch-b.pitch)
+      .slice(0,3).sort((a,b)=>a.pitch-b.pitch);
+    if(nearby.length){
+      let time=start,slot=0;
+      while(time<end-1e-9){
+        const next=Math.min(end,time+.08);
+        coverAppend(accompaniment,nearby[slot%nearby.length],time,next);
+        time=next;slot++;
+      }
+    }
+  }
+  const hits=[];
+  for(const time of percussion.filter(t=>Number.isFinite(t)&&t>=0&&t<duration).sort((a,b)=>a-b)){
+    if(!hits.length||time-hits[hits.length-1]>=.07)hits.push(time);
+  }
+  const strip=list=>list.map(({source,...n})=>n);
+  return {duration,lead:strip(lead),accompaniment:strip(accompaniment),bass:strip(bass),percussion:hits};
+}
+
+// Entirely synthesized mono output; this API deliberately accepts no source PCM.
+function renderCover(arrangement,sampleRate=COVER_MODEL_RATE){
+  const duration=coverDuration(arrangement?.duration);
+  if(!Number.isInteger(sampleRate)||sampleRate<8000||sampleRate>96000)throw new RangeError('Taxa inválida para sintetizar o Cover beta.');
+  const out=new Float32Array(Math.ceil(duration*sampleRate));
+  for(const [key,gain] of [['lead',.28],['accompaniment',.16],['bass',.22]]){
+    const events=arrangement[key]??[];
+    if(!Array.isArray(events)||events.length>16000)throw new RangeError('Arranjo inválido.');
+    for(const n of events){
+      if(!n||!Number.isInteger(n.pitch)||n.pitch<28||n.pitch>96||!Number.isFinite(n.start)||!Number.isFinite(n.end)||!Number.isFinite(n.velocity))
+        throw new RangeError('Nota inválida para síntese.');
+      const start=coverClamp(n.start,0,duration),end=coverClamp(n.end,0,duration),frequency=coverHz(n.pitch);
+      for(let i=Math.ceil(start*sampleRate);i<Math.min(out.length,Math.ceil(end*sampleRate));i++){
+        const age=i/sampleRate-start,remaining=end-i/sampleRate;
+        const envelope=Math.max(0,Math.min(1,age/.003,remaining/.006))*(.8+.2*Math.exp(-age/.06));
+        const phase=(age*frequency)%1;
+        const wave=key==='bass'?1-4*Math.abs(phase-.5):key==='lead'?(phase<.25?.6:-.2):(phase<.5?.35:-.35);
+        out[i]+=gain*coverClamp(n.velocity,0,1)*envelope*wave;
+      }
+    }
+  }
+  const hits=arrangement.percussion??[];
+  if(!Array.isArray(hits)||hits.length>1000)throw new RangeError('Percussão inválida.');
+  for(const time of hits){
+    if(!Number.isFinite(time)||time<0||time>=duration)throw new RangeError('Ataque inválido.');
+    let state=(Math.round(time*sampleRate)^0x9e3779b9)>>>0,previous=0;
+    const end=Math.min(duration,time+.055);
+    for(let i=Math.ceil(time*sampleRate);i<Math.min(out.length,Math.ceil(end*sampleRate));i++){
+      state=(Math.imul(state,1664525)+1013904223)>>>0;
+      const noise=state/4294967296*2-1,age=i/sampleRate-time;
+      const envelope=Math.max(0,Math.min(1,age/.001,(end-i/sampleRate)/.004))*Math.exp(-age/.012);
+      out[i]+=.14*(noise-previous)*.5*envelope;previous=noise;
+    }
+  }
+  for(let i=0;i<out.length;i++)out[i]=coverClamp(out[i],-1,1);
+  return [out];
+}
+
+
+let coverActiveJob=null;
+function coverUnavailableReason(){
+  if(window.location?.protocol==='file:')return 'Cover 8-bit beta precisa do servidor local. Instale as dependências do projeto e rode npm start; abra http://127.0.0.1:8080. Os outros estilos continuam funcionando neste arquivo.';
+  if(typeof window.Worker!=='function')return 'Este navegador não oferece Web Workers para o Cover beta. Os outros estilos continuam disponíveis.';
+  return '';
+}
+function cancelCoverWorker(){coverActiveJob?.cancel();}
+function runCoverWorker(source,percussion,onProgress){
+  const reason=coverUnavailableReason();
+  if(reason)return Promise.reject(new Error(reason));
+  cancelCoverWorker();
+  const sampleRate=source.rate,channels=source.channels;
+  if(!Number.isInteger(sampleRate)||sampleRate<1000||sampleRate>384000||!channels.length||channels.length>2||channels.some(c=>c.length!==channels[0].length))
+    return Promise.reject(new Error('Áudio inválido para o Cover beta.'));
+  const length=Math.min(channels[0].length,Math.floor(sampleRate*COVER_MAX_SECONDS));
+  if(!length)return Promise.reject(new Error('O áudio está vazio.'));
+  // Transfer only a copy; the original player and other modes retain their PCM.
+  const mono=new Float32Array(length);
+  for(let i=0;i<length;i++){
+    const value=channels.length===1?channels[0][i]:(channels[0][i]+channels[1][i])*.5;
+    if(!Number.isFinite(value))return Promise.reject(new Error('O áudio contém amostras inválidas.'));
+    mono[i]=value;
+  }
+  return new Promise((resolve,reject)=>{
+    let worker,timer,done=false;
+    const finish=(error,value)=>{
+      if(done)return;done=true;
+      if(timer!==undefined)window.clearTimeout(timer);
+      if(worker){worker.onmessage=null;worker.onerror=null;worker.onmessageerror=null;worker.terminate();}
+      if(coverActiveJob?.worker===worker)coverActiveJob=null;
+      if(error)reject(error);else resolve(value);
+    };
+    try{
+      worker=new window.Worker('/cover-worker.js');
+      coverActiveJob={worker,cancel:()=>finish(new Error('Cover beta cancelado.'))};
+      timer=window.setTimeout(()=>finish(new Error('O Cover beta excedeu 3 minutos. Tente um trecho mais curto e confira se iniciou o projeto com npm start. A prévia anterior foi mantida.')),180000);
+      worker.onerror=event=>{
+        event.preventDefault?.();
+        finish(new Error('Não consegui carregar o Worker do Cover beta. Rode npm start para gerar o Worker e servir o modelo local.'));
+      };
+      worker.onmessageerror=()=>finish(new Error('Não consegui receber o resultado do Cover beta. Tente novamente com um trecho menor.'));
+      worker.onmessage=event=>{
+        if(done)return;
+        const data=event.data;
+        if(data?.type==='progress'){
+          onProgress?.(data.phase,Number.isFinite(data.progress)?Math.max(0,Math.min(1,data.progress)):0);
+        }else if(data?.type==='error'){
+          finish(new Error(data.message||'Não consegui transcrever o Cover beta.'));
+        }else if(data?.type==='result'){
+          if(!Array.isArray(data.notes)||!Array.isArray(data.transients))return finish(new Error('O modelo retornou um resultado inválido.'));
+          finish(null,{notes:data.notes,transients:data.transients,duration:length/sampleRate});
+        }
+      };
+      worker.postMessage({type:'transcribe',pcm:mono,sampleRate,percussion:percussion===true},[mono.buffer]);
+    }catch{
+      finish(new Error('Não consegui iniciar o Cover beta. Use o servidor local com npm start e um navegador com Web Workers.'));
+    }
+  });
+}
+
 const get=id=>document.getElementById(id);
 const file=get('file'), drop=get('drop'), presetGroup=get('presets'), orig=get('original'), fx=get('processed');
 const focus=get('lead-focus'), slider=get('amount'), convert=get('convert'), save=get('save'), status=get('status');
@@ -261,7 +499,7 @@ const ctxType=window.AudioContext || window.webkitAudioContext;
 let ctx, input, preset='chiptune', originalUrl, resultUrl, counter=0, working=false;
 const announce=(msg,error=false)=>{status.textContent=msg;status.classList.toggle('error',error);};
 function audioContext(){
-  if (!ctxType) throw new Error('Este navegador n�o oferece suporte a Web Audio.');
+  if (!ctxType) throw new Error('Este navegador não oferece suporte a Web Audio.');
   return ctx??=new ctxType();
 }
 function stop(el){el.pause();el.removeAttribute('src');el.load();el.hidden=true;}
@@ -289,31 +527,32 @@ function setInput(channels,rate,name,url){
   if(originalUrl) URL.revokeObjectURL(originalUrl);
   originalUrl=url; clearResult();
   input={channels,rate,name}; orig.src=url; orig.hidden=false;get('orig-empty').hidden=true;
-  convert.disabled=false; get('meta').textContent=name+' � '+(channels[0].length/rate).toLocaleString('pt-BR',{maximumFractionDigits:1})+' s';
-  draw(channels[0],'#8cdfeb'); announce('�udio carregado. Escolha um estilo e gere a vers�o retr�.');
+  convert.disabled=false; get('meta').textContent=name+' · '+(channels[0].length/rate).toLocaleString('pt-BR',{maximumFractionDigits:1})+' s';
+  draw(channels[0],'#8cdfeb'); announce('Áudio carregado. Escolha um estilo e gere a versão retrô.');
 }
 async function openFile(chosen){
   if(!chosen)return;
   const ticket=++counter;
+  cancelCoverWorker();
   working=false; convert.disabled=true;
   if(!chosen.size || chosen.size>32_000_000) {
-    convert.disabled=!input;announce('Escolha um arquivo de �udio de at� 32 MB.',true);return;
+    convert.disabled=!input;announce('Escolha um arquivo de áudio de até 32 MB.',true);return;
   }
-  announce('Carregando o �udio.');
+  announce('Carregando o áudio…');
   try{
     const context=audioContext();
     const buf=await context.decodeAudioData(await chosen.arrayBuffer());
     if(ticket!==counter)return;
-    if(buf.duration>180) throw new Error('O �udio precisa ter at� 3 minutos.');
+    if(buf.duration>180) throw new Error('O áudio precisa ter até 3 minutos.');
     const channels=Array.from({length:Math.min(buf.numberOfChannels,2)},(_,i)=>buf.getChannelData(i));
     // Listen to the same decoded channels that go into the effect.
     const original=URL.createObjectURL(new Blob([encodeWav16(channels,buf.sampleRate)],{type:'audio/wav'}));
     setInput(channels,buf.sampleRate,chosen.name,original);
-    if(buf.numberOfChannels>2)announce('�udio carregado. Em arquivos multicanal, apenas os dois primeiros canais s�o usados.');
+    if(buf.numberOfChannels>2)announce('Áudio carregado. Em arquivos multicanal, apenas os dois primeiros canais são usados.');
   }catch(e){
     if(ticket!==counter)return;
     convert.disabled=!input;
-    announce(e?.name==='EncodingError'?'N�o consegui abrir esse arquivo. Tente WAV ou MP3.':(e?.message || 'N�o consegui abrir esse �udio.'),true);
+    announce(e?.name==='EncodingError'?'Não consegui abrir esse arquivo. Tente WAV ou MP3.':(e?.message || 'Não consegui abrir esse áudio.'),true);
   }
 }
 file.addEventListener('change',()=>{openFile(file.files[0]);file.value='';});
@@ -323,28 +562,34 @@ drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over'
 window.addEventListener('dragover',e=>{if(Array.from(e.dataTransfer.types).includes('Files'))e.preventDefault();});
 window.addEventListener('drop',e=>{if(e.dataTransfer.files.length)e.preventDefault();});
 get('demo').addEventListener('click',()=>{
-  ++counter; working=false;
+  ++counter; cancelCoverWorker(); working=false;
   try{
     const rate=audioContext().sampleRate, data=demo(rate);
     const url=URL.createObjectURL(new Blob([encodeWav16(data,rate)],{type:'audio/wav'}));
     setInput(data,rate,'Demo RetroBit Lab.wav',url);
   }catch(e){convert.disabled=!input;announce(e.message,true);}
 });
+const uiPresets={...presets,cover:{name:'Cover 8-bit beta',detail:'Transcrição polifônica local e arranjo com pulso, arpejos e baixo triangular. Beta: pode omitir ou acrescentar notas; não separa instrumentos.'}};
 const mixes={chiptune:100,effects:80};
 const mixKey=()=>preset==='chiptune'?'chiptune':'effects';
 function selection(){
   get('focus-group').hidden=preset!=='chiptune';
+  get('amount-group').hidden=preset==='cover';
+  convert.textContent=preset==='cover'?'Criar cover 8-bit':'Gerar versão retrô';
+  get('cover-options').hidden=preset!=='cover';
+  get('cover-notice').textContent=coverUnavailableReason()||'Beta · primeiros 45 segundos · processamento local, que pode levar alguns minutos. Não separa instrumentos; pode omitir ou acrescentar notas. A saída usa só sintetizadores.';
   slider.value=String(mixes[mixKey()]); get('meter').value=slider.value+'%';
-  get('presetinfo').textContent=presets[preset].detail;
+  get('presetinfo').textContent=uiPresets[preset].detail;
   for(const btn of presetGroup.children) btn.setAttribute('aria-pressed',String(btn.dataset.key===preset));
 }
-function invalidate(){
-  ++counter; working=false; convert.disabled=!input;
-  if(resultUrl){clearResult();draw(input.channels[0],'#8cdfeb');announce('Efeito alterado. Gere uma nova vers�o.');}
+function invalidate(keepResult=false){
+  ++counter; cancelCoverWorker(); working=false; convert.disabled=!input;
+  if(resultUrl&&!keepResult){clearResult();draw(input.channels[0],'#8cdfeb');announce('Efeito alterado. Gere uma nova versão.');}
+  else if(resultUrl)announce('Configuração do Cover beta alterada. A prévia anterior continua disponível até gerar outra versão.');
 }
-for(const [key,value] of Object.entries(presets)){
+for(const [key,value] of Object.entries(uiPresets)){
   const btn=document.createElement('button');btn.type='button';btn.dataset.key=key;btn.textContent=value.name;
-  btn.addEventListener('click',()=>{if(key===preset)return;preset=key;selection();if(!convert.disabled||working)invalidate();});
+  btn.addEventListener('click',()=>{if(key===preset)return;preset=key;selection();if(!convert.disabled||working)invalidate(preset==='cover');});
   presetGroup.append(btn);
 }
 selection();
@@ -352,20 +597,41 @@ slider.addEventListener('input',()=>{
   mixes[mixKey()]=Number(slider.value);get('meter').value=slider.value+'%';if(!convert.disabled||working)invalidate();
 });
 focus.addEventListener('change',()=>{if(!convert.disabled||working)invalidate();});
+get('cover-drums').addEventListener('change',()=>{if(preset==='cover'&&(!convert.disabled||working))invalidate(true);});
+window.addEventListener('pagehide',cancelCoverWorker);
 convert.addEventListener('click',async()=>{
   if(!input||working)return;
-  const ticket=++counter, amount=Number(slider.value)/100, chosen=preset, leadFocus=focus.value||'auto';
-  working=true;convert.disabled=true;clearResult();announce('Gerando vers�o retr�.');
+  const ticket=++counter,amount=Number(slider.value)/100,chosen=preset,leadFocus=focus.value||'auto',source=input;
+  const percussion=get('cover-drums').checked===true;
+  working=true;convert.disabled=true;
+  announce(chosen==='cover'?'Cover beta: preparando os primeiros 45 segundos…':'Gerando versão retrô…');
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   if(ticket!==counter)return;
   try{
-    const data=renderRetro(input.channels,input.rate,chosen,amount,{focus:leadFocus});
-    resultUrl=URL.createObjectURL(new Blob([encodeWav16(data,input.rate)],{type:'audio/wav'}));
+    let data,outputRate=source.rate;
+    if(chosen==='cover'){
+      const result=await runCoverWorker(source,percussion,(phase,progress)=>{
+        if(ticket!==counter)return;
+        announce(phase==='loading'?'Cover beta: carregando o modelo local…':'Cover beta: transcrevendo '+Math.round(progress*100)+'%…');
+      });
+      if(ticket!==counter)return;
+      const arrangement=arrangeCover(result.notes,result.duration,{percussion:result.transients});
+      if(!arrangement.lead.length&&!arrangement.accompaniment.length&&!arrangement.bass.length)
+        throw new Error('Não encontrei notas confiáveis para o Cover beta. Tente um trecho mais simples ou um dos outros estilos.');
+      announce('Cover beta: sintetizando o arranjo…');
+      outputRate=COVER_MODEL_RATE;data=renderCover(arrangement,outputRate);
+    }else{
+      data=renderRetro(source.channels,source.rate,chosen,amount,{focus:leadFocus});
+    }
+    if(ticket!==counter)return;
+    const nextUrl=URL.createObjectURL(new Blob([encodeWav16(data,outputRate)],{type:'audio/wav'}));
+    clearResult();resultUrl=nextUrl;
     fx.src=resultUrl;fx.hidden=false;get('fx-empty').hidden=true;
-    save.href=resultUrl;save.download=(input.name.replace(/\.[^.]+$/,'')||'audio')+'-retrobit.wav';save.hidden=false;
-    draw(data[0],'#c4ff79');announce('Vers�o retr� pronta. Ou�a e baixe o WAV.');
-  }catch(e){announce(e.message||'N�o foi poss�vel converter o �udio.',true);}
-  finally{working=false;convert.disabled=!input;}
+    save.href=resultUrl;save.download=(source.name.replace(/\.[^.]+$/,'')||'audio')+(chosen==='cover'?'-cover-8bit-beta.wav':'-retrobit.wav');save.hidden=false;
+    draw(data[0],'#c4ff79');
+    announce(chosen==='cover'?'Cover 8-bit beta pronto: até 45 segundos, somente sintetizadores. Confira as notas antes de baixar.':'Versão retrô pronta. Ouça e baixe o WAV.');
+  }catch(e){if(ticket===counter)announce(e.message||'Não foi possível converter o áudio.',true);}
+  finally{if(ticket===counter){working=false;convert.disabled=!input;}}
 });
 orig.addEventListener('play',()=>fx.pause());
 fx.addEventListener('play',()=>orig.pause());

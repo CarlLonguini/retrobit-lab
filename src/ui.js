@@ -39,6 +39,7 @@ function setInput(channels,rate,name,url){
 async function openFile(chosen){
   if(!chosen)return;
   const ticket=++counter;
+  cancelCoverWorker();
   working=false; convert.disabled=true;
   if(!chosen.size || chosen.size>32_000_000) {
     convert.disabled=!input;announce('Escolha um arquivo de áudio de até 32 MB.',true);return;
@@ -67,28 +68,34 @@ drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over'
 window.addEventListener('dragover',e=>{if(Array.from(e.dataTransfer.types).includes('Files'))e.preventDefault();});
 window.addEventListener('drop',e=>{if(e.dataTransfer.files.length)e.preventDefault();});
 get('demo').addEventListener('click',()=>{
-  ++counter; working=false;
+  ++counter; cancelCoverWorker(); working=false;
   try{
     const rate=audioContext().sampleRate, data=demo(rate);
     const url=URL.createObjectURL(new Blob([encodeWav16(data,rate)],{type:'audio/wav'}));
     setInput(data,rate,'Demo RetroBit Lab.wav',url);
   }catch(e){convert.disabled=!input;announce(e.message,true);}
 });
+const uiPresets={...presets,cover:{name:'Cover 8-bit beta',detail:'Transcrição polifônica local e arranjo com pulso, arpejos e baixo triangular. Beta: pode omitir ou acrescentar notas; não separa instrumentos.'}};
 const mixes={chiptune:100,effects:80};
 const mixKey=()=>preset==='chiptune'?'chiptune':'effects';
 function selection(){
   get('focus-group').hidden=preset!=='chiptune';
+  get('amount-group').hidden=preset==='cover';
+  convert.textContent=preset==='cover'?'Criar cover 8-bit':'Gerar versão retrô';
+  get('cover-options').hidden=preset!=='cover';
+  get('cover-notice').textContent=coverUnavailableReason()||'Beta · primeiros 45 segundos · processamento local, que pode levar alguns minutos. Não separa instrumentos; pode omitir ou acrescentar notas. A saída usa só sintetizadores.';
   slider.value=String(mixes[mixKey()]); get('meter').value=slider.value+'%';
-  get('presetinfo').textContent=presets[preset].detail;
+  get('presetinfo').textContent=uiPresets[preset].detail;
   for(const btn of presetGroup.children) btn.setAttribute('aria-pressed',String(btn.dataset.key===preset));
 }
-function invalidate(){
-  ++counter; working=false; convert.disabled=!input;
-  if(resultUrl){clearResult();draw(input.channels[0],'#8cdfeb');announce('Efeito alterado. Gere uma nova versão.');}
+function invalidate(keepResult=false){
+  ++counter; cancelCoverWorker(); working=false; convert.disabled=!input;
+  if(resultUrl&&!keepResult){clearResult();draw(input.channels[0],'#8cdfeb');announce('Efeito alterado. Gere uma nova versão.');}
+  else if(resultUrl)announce('Configuração do Cover beta alterada. A prévia anterior continua disponível até gerar outra versão.');
 }
-for(const [key,value] of Object.entries(presets)){
+for(const [key,value] of Object.entries(uiPresets)){
   const btn=document.createElement('button');btn.type='button';btn.dataset.key=key;btn.textContent=value.name;
-  btn.addEventListener('click',()=>{if(key===preset)return;preset=key;selection();if(!convert.disabled||working)invalidate();});
+  btn.addEventListener('click',()=>{if(key===preset)return;preset=key;selection();if(!convert.disabled||working)invalidate(preset==='cover');});
   presetGroup.append(btn);
 }
 selection();
@@ -96,20 +103,41 @@ slider.addEventListener('input',()=>{
   mixes[mixKey()]=Number(slider.value);get('meter').value=slider.value+'%';if(!convert.disabled||working)invalidate();
 });
 focus.addEventListener('change',()=>{if(!convert.disabled||working)invalidate();});
+get('cover-drums').addEventListener('change',()=>{if(preset==='cover'&&(!convert.disabled||working))invalidate(true);});
+window.addEventListener('pagehide',cancelCoverWorker);
 convert.addEventListener('click',async()=>{
   if(!input||working)return;
-  const ticket=++counter, amount=Number(slider.value)/100, chosen=preset, leadFocus=focus.value||'auto';
-  working=true;convert.disabled=true;clearResult();announce('Gerando versão retrô…');
+  const ticket=++counter,amount=Number(slider.value)/100,chosen=preset,leadFocus=focus.value||'auto',source=input;
+  const percussion=get('cover-drums').checked===true;
+  working=true;convert.disabled=true;
+  announce(chosen==='cover'?'Cover beta: preparando os primeiros 45 segundos…':'Gerando versão retrô…');
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   if(ticket!==counter)return;
   try{
-    const data=renderRetro(input.channels,input.rate,chosen,amount,{focus:leadFocus});
-    resultUrl=URL.createObjectURL(new Blob([encodeWav16(data,input.rate)],{type:'audio/wav'}));
+    let data,outputRate=source.rate;
+    if(chosen==='cover'){
+      const result=await runCoverWorker(source,percussion,(phase,progress)=>{
+        if(ticket!==counter)return;
+        announce(phase==='loading'?'Cover beta: carregando o modelo local…':'Cover beta: transcrevendo '+Math.round(progress*100)+'%…');
+      });
+      if(ticket!==counter)return;
+      const arrangement=arrangeCover(result.notes,result.duration,{percussion:result.transients});
+      if(!arrangement.lead.length&&!arrangement.accompaniment.length&&!arrangement.bass.length)
+        throw new Error('Não encontrei notas confiáveis para o Cover beta. Tente um trecho mais simples ou um dos outros estilos.');
+      announce('Cover beta: sintetizando o arranjo…');
+      outputRate=COVER_MODEL_RATE;data=renderCover(arrangement,outputRate);
+    }else{
+      data=renderRetro(source.channels,source.rate,chosen,amount,{focus:leadFocus});
+    }
+    if(ticket!==counter)return;
+    const nextUrl=URL.createObjectURL(new Blob([encodeWav16(data,outputRate)],{type:'audio/wav'}));
+    clearResult();resultUrl=nextUrl;
     fx.src=resultUrl;fx.hidden=false;get('fx-empty').hidden=true;
-    save.href=resultUrl;save.download=(input.name.replace(/\.[^.]+$/,'')||'audio')+'-retrobit.wav';save.hidden=false;
-    draw(data[0],'#c4ff79');announce('Versão retrô pronta. Ouça e baixe o WAV.');
-  }catch(e){announce(e.message||'Não foi possível converter o áudio.',true);}
-  finally{working=false;convert.disabled=!input;}
+    save.href=resultUrl;save.download=(source.name.replace(/\.[^.]+$/,'')||'audio')+(chosen==='cover'?'-cover-8bit-beta.wav':'-retrobit.wav');save.hidden=false;
+    draw(data[0],'#c4ff79');
+    announce(chosen==='cover'?'Cover 8-bit beta pronto: até 45 segundos, somente sintetizadores. Confira as notas antes de baixar.':'Versão retrô pronta. Ouça e baixe o WAV.');
+  }catch(e){if(ticket===counter)announce(e.message||'Não foi possível converter o áudio.',true);}
+  finally{if(ticket===counter){working=false;convert.disabled=!input;}}
 });
 orig.addEventListener('play',()=>fx.pause());
 fx.addEventListener('play',()=>orig.pause());

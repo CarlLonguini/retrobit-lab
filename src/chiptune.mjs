@@ -87,7 +87,7 @@ function linkCost(a,b) {
 export function detectLead(channels, rate, {focus='auto'}={}) {
   if(!channels.length||!channels[0].length||!Number.isFinite(rate)||rate<DETECT_RATE||
      channels.length>2||channels.some(c=>c.length!==channels[0].length)||
-     !['auto','treble'].includes(focus)) throw new RangeError('�udio inv�lido para detectar a melodia.');
+     !['auto','treble'].includes(focus)) throw new RangeError('Áudio inválido para detectar a melodia.');
   const filtered=prepareLead(channels,rate,focus);
   const count=Math.ceil(filtered.length/HOP), d=new Float64Array(MAX_LAG+2);
   const frames=new Array(count), links=new Array(count);
@@ -120,7 +120,7 @@ export function renderChiptune(channels, rate, amount=1, options) {
   if (depth===0) return channels.map(c=>new Float32Array(c));
   const {notes,secondsPerFrame} = detectLead(channels,rate,options);
   if(!notes.some(n=>n!==null)){
-    throw new Error('N�o encontrei uma melodia clara. Tente uma faixa mais simples ou use um dos outros efeitos.');
+    throw new Error('Não encontrei uma melodia clara. Tente uma faixa mais simples ou use um dos outros efeitos.');
   }
   const output = channels.map(c=>new Float32Array(c.length));
   let phase1=0,phase2=0,level=0,tailFreq=440,last=null,age=0;

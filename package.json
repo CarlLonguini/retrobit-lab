@@ -3,10 +3,21 @@
   "version": "0.1.0",
   "private": true,
   "description": "Conversor de áudio retrô no navegador",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
+    "prestart": "npm run build && npm run build:cover",
     "start": "node tools/serve.mjs",
     "build": "node tools/build.mjs",
+    "build:cover": "node tools/build-cover.mjs",
     "test": "node --test"
+  },
+  "dependencies": {
+    "@spotify/basic-pitch": "1.0.1",
+    "@tensorflow/tfjs": "3.21.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.27.0"
   }
 }

@@ -28,8 +28,12 @@
       <div id="presets" class="presets" role="group" aria-label="Estilos retrô"></div>
       <p id="presetinfo" class="meta"></p>
       <div id="focus-group" class="focus-control"><label for="lead-focus">Priorizar</label><select id="lead-focus"><option value="auto">Automático</option><option value="treble">Voz / melodia aguda</option></select></div>
-      <div class="slider"><label for="amount">Intensidade</label><output for="amount" id="meter">100%</output></div>
-      <input id="amount" type="range" min="0" max="100" value="100">
+      <div id="amount-group"><div class="slider"><label for="amount">Intensidade</label><output for="amount" id="meter">100%</output></div>
+      <input id="amount" type="range" min="0" max="100" value="100"></div>
+      <div id="cover-options" class="focus-control" hidden>
+        <label for="cover-drums"><input id="cover-drums" type="checkbox"> Percussão chip a partir dos ataques detectados</label>
+        <p id="cover-notice" class="meta">Beta · primeiros 45 segundos · requer servidor local. Transcreve notas e cria um arranjo sintetizado; não separa instrumentos. Pode omitir ou acrescentar notas. Não mistura a gravação original.</p>
+      </div>
       <div class="actions"><button id="convert" class="primary" type="button" disabled>Gerar versão retrô</button></div>
     </section>
   </div>
@@ -40,7 +44,7 @@
     <div class="actions"><a id="save" class="btn primary" hidden>Baixar WAV 16-bit</a></div>
     <p id="status" class="status" role="status" aria-live="polite">O áudio fica neste dispositivo.</p>
   </section>
-  <footer><p>A recriação segue uma linha melódica por vez. Acordes, vozes e arranjos densos podem gerar notas diferentes da gravação.</p><p>RetroBit Lab / HTML, CSS e Web Audio</p></footer>
+  <footer><p>A recriação segue uma linha melódica por vez. Acordes, vozes e arranjos densos podem gerar notas diferentes da gravação.</p><p>Cover 8-bit beta cria um arranjo de até 45 segundos com transcrição local. Não oferece separação de instrumentos nem fidelidade garantida.</p><p>RetroBit Lab / HTML, CSS e Web Audio</p></footer>
 </main>
 <script>/*__BUNDLE__*/</script>
 </body></html>

@@ -18,7 +18,7 @@ test('reconhece quatro notas com uma pausa no meio',()=>{
     assert.equal(notes[frame],mel[j]);
   }
 });
-test('recria o timbre, n�o apenas a resolu��o da onda',()=>{
+test('recria o timbre, não apenas a resolução da onda',()=>{
   const x=[tones([69])], [synth]=renderRetro(x,rate,'chiptune',1), [crusher]=renderRetro(x,rate,'console',1);
   assert.equal(synth.length,x[0].length);
   const countEdges=(s)=>s.slice(2000,8000).reduce((n,v,i)=>n+Number(i>0&&Math.abs(v-s[i+1999])>.65),0);
@@ -26,25 +26,25 @@ test('recria o timbre, n�o apenas a resolu��o da onda',()=>{
   assert.equal(countEdges(crusher),0);
   assert.equal(new DataView(encodeWav16([synth],rate)).getUint16(34,true),16);
 });
-test('demo original produz uma releitura est�reo de quatro segundos',()=>{
+test('demo original produz uma releitura estéreo de quatro segundos',()=>{
   const source=demo(rate), {notes}=detectLead(source,rate);
   assert.ok(notes.filter(n=>n!==null).length>70);
   const out=renderChiptune(source,rate,1);
   assert.equal(out.length,2);assert.equal(out[0].length,rate*4);
   assert.ok(out.every(c=>c.every(a=>Number.isFinite(a)&&Math.abs(a)<=1)));
 });
-test('sil�ncio n�o inventa uma melodia',()=>{
+test('silêncio não inventa uma melodia',()=>{
   assert.throws(()=>renderChiptune([new Float32Array(rate)],rate),/melodia clara/);
 });
 
 const hz=m=>440*2**((m-69)/12);
 const referenceCases=[
  {label:'solo lento',mel:[60,64,67,72],len:.34},
- {label:'solo r�pido',mel:[72,74,76,79,76,74,72,67],len:.10},
+ {label:'solo rápido',mel:[72,74,76,79,76,74,72,67],len:.10},
  {label:'notas graves',mel:[33,36,40,43],len:.36},
- {label:'est�reo em oposi��o',mel:[62,65,69,74],len:.3,phase:true},
+ {label:'estéreo em oposição',mel:[62,65,69,74],len:.3,phase:true},
  {label:'melodia com baixo forte',mel:[72,76,79,74],bass:[36,43,40,38],len:.34,focus:'treble'},
- {label:'melodia com baixo e ru�do',mel:[69,72,71,74,76],bass:[36,40,40,38,36],len:.29,focus:'treble',noise:true},
+ {label:'melodia com baixo e ruído',mel:[69,72,71,74,76],bass:[36,40,40,38,36],len:.29,focus:'treble',noise:true},
 ];
 function renderFixture(c){
   let seed=17;
@@ -59,7 +59,7 @@ function renderFixture(c){
   return c.phase?[a,a.map(x=>-x)]:[a];
 }
 
-for(const c of referenceCases) test('melodia de refer�ncia: '+c.label,()=>{
+for(const c of referenceCases) test('melodia de referência: '+c.label,()=>{
   const r=detectLead(renderFixture(c),rate,{focus:c.focus});
   const detected=c.mel.map((m,i)=>r.notes[Math.floor((i+.5)*c.len/r.secondsPerFrame)]);
   assert.deepEqual(detected,c.mel);
@@ -70,7 +70,7 @@ test('preserva pausa curta entre ataques da mesma nota',()=>{
   const source=Float32Array.from({length:sampleRate},(_,i)=>
     i>=3072&&i<3392 ? 0 : .4*Math.sin(2*Math.PI*hz(midi)*i/sampleRate));
   const {notes,secondsPerFrame}=detectLead([source],sampleRate);
-  // A janela do quadro 27 est� dentro do sil�ncio; as vizinhas cont�m o tom.
+  // A janela do quadro 27 está dentro do silêncio; as vizinhas contêm o tom.
   assert.equal(secondsPerFrame,.02);
   assert.deepEqual(notes.slice(pauseFrame-1,pauseFrame+2),[midi,null,midi]);
   const [synth]=renderChiptune([source],sampleRate,1);
@@ -79,7 +79,7 @@ test('preserva pausa curta entre ataques da mesma nota',()=>{
   assert.ok(synth.slice(end-20,end).every(v=>Math.abs(v)<.004));
 });
 
-test('reconhece a fundamental com segundo harm�nico forte',()=>{
+test('reconhece a fundamental com segundo harmônico forte',()=>{
   const sampleRate=6000, midi=52, frequency=hz(midi);
   const source=Float32Array.from({length:sampleRate},(_,i)=>{
     const phase=2*Math.PI*frequency*i/sampleRate;
@@ -92,7 +92,7 @@ test('reconhece a fundamental com segundo harm�nico forte',()=>{
   }
 });
 
-test('preserva oitavas leg�timas com per�odos fracion�rios',()=>{
+test('preserva oitavas legítimas com períodos fracionários',()=>{
   const sampleRate=6000, segmentSamples=1440, melody=[82,70,82];
   const source=Float32Array.from({length:segmentSamples*melody.length},(_,i)=>{
     const segment=Math.floor(i/segmentSamples), u=(i%segmentSamples)/sampleRate;
