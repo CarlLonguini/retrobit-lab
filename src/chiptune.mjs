@@ -65,9 +65,11 @@ function pickFrame(x, center, focus, d) {
     const delta=curv?Math.max(-.5,Math.min(.5,.5*(a-b)/curv)):0;
     const note=Math.round(69+12*Math.log2(DETECT_RATE/(lag+delta)/440));
     if (note<(focus==='treble'?55:29)||note>86)continue;
-    if(!first && v<.26)first=lag;
+    const fit=Math.max(0,v-.25*(a-b)*delta);
+    if(!first && v<.26)first={lag,note,fit};
     min=Math.min(min,v);
-    const cost=v*2.8+lag*.0028+(first&&lag/first>1.6?.38:0);
+    const octaveGain=first&&first.note-note===12&&first.fit-fit>.08;
+    const cost=v*2.8+lag*.0028+(first&&lag/first.lag>1.6&&!octaveGain ? .38 : 0);
     if(!best.has(note)||best.get(note)>cost) best.set(note,cost);
   }
   const notes=[...best].map(([note,cost])=>({note,cost})).sort((a,b)=>a.cost-b.cost).slice(0,7);
@@ -85,7 +87,7 @@ function linkCost(a,b) {
 export function detectLead(channels, rate, {focus='auto'}={}) {
   if(!channels.length||!channels[0].length||!Number.isFinite(rate)||rate<DETECT_RATE||
      channels.length>2||channels.some(c=>c.length!==channels[0].length)||
-     !['auto','treble'].includes(focus)) throw new RangeError('Áudio inválido para detectar a melodia.');
+     !['auto','treble'].includes(focus)) throw new RangeError('�udio inv�lido para detectar a melodia.');
   const filtered=prepareLead(channels,rate,focus);
   const count=Math.ceil(filtered.length/HOP), d=new Float64Array(MAX_LAG+2);
   const frames=new Array(count), links=new Array(count);
@@ -110,7 +112,7 @@ export function detectLead(channels, rate, {focus='auto'}={}) {
   for(let i=count-1;i>=0;i--){
     track[i]=frames[i][best].note;best=links[i][best];
   }
-  const notes=track.map((n,i)=>i>0&&i+1<count&&track[i-1]===track[i+1] ? track[i-1] : n);
+  const notes=track.map((n,i)=>n!==null&&i>0&&i+1<count&&track[i-1]===track[i+1] ? track[i-1] : n);
   return {notes,secondsPerFrame:HOP/DETECT_RATE};
 }
 export function renderChiptune(channels, rate, amount=1, options) {
@@ -118,7 +120,7 @@ export function renderChiptune(channels, rate, amount=1, options) {
   if (depth===0) return channels.map(c=>new Float32Array(c));
   const {notes,secondsPerFrame} = detectLead(channels,rate,options);
   if(!notes.some(n=>n!==null)){
-    throw new Error('Não encontrei uma melodia clara. Tente uma faixa mais simples ou use um dos outros efeitos.');
+    throw new Error('N�o encontrei uma melodia clara. Tente uma faixa mais simples ou use um dos outros efeitos.');
   }
   const output = channels.map(c=>new Float32Array(c.length));
   let phase1=0,phase2=0,level=0,tailFreq=440,last=null,age=0;
