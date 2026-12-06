@@ -62,3 +62,17 @@ test('recriação vem selecionada e gera uma prévia sem carregar áudio externo
  assert.match(els.status.textContent,/Versão retrô pronta/);
  assert.equal(new DataView(await blobs.get(els.save.href).arrayBuffer()).getUint16(34,true),16);
 });
+
+test('prioridade de voz pode ser trocada e dispensa o modo de filtro',async()=>{
+ const {els}=harness();
+ assert.equal(els['focus-group'].hidden,false);
+ els.demo.handlers.click();
+ await els.convert.handlers.click();
+ assert.equal(els.processed.hidden,false);
+ els['lead-focus'].value='treble';els['lead-focus'].handlers.change();
+ assert.equal(els.save.hidden,true);
+ await els.convert.handlers.click();
+ assert.equal(els.processed.hidden,false);
+ els.presets.children[1].handlers.click();
+ assert.equal(els['focus-group'].hidden,true);
+});

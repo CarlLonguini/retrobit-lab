@@ -36,3 +36,31 @@ test('demo original produz uma releitura estéreo de quatro segundos',()=>{
 test('silêncio não inventa uma melodia',()=>{
   assert.throws(()=>renderChiptune([new Float32Array(rate)],rate),/melodia clara/);
 });
+
+const hz=m=>440*2**((m-69)/12);
+const referenceCases=[
+ {label:'solo lento',mel:[60,64,67,72],len:.34},
+ {label:'solo rápido',mel:[72,74,76,79,76,74,72,67],len:.10},
+ {label:'notas graves',mel:[33,36,40,43],len:.36},
+ {label:'estéreo em oposição',mel:[62,65,69,74],len:.3,phase:true},
+ {label:'melodia com baixo forte',mel:[72,76,79,74],bass:[36,43,40,38],len:.34,focus:'treble'},
+ {label:'melodia com baixo e ruído',mel:[69,72,71,74,76],bass:[36,40,40,38,36],len:.29,focus:'treble',noise:true},
+];
+function renderFixture(c){
+  let seed=17;
+  const a=Float32Array.from({length:Math.round(rate*c.len*c.mel.length)},(_,i)=>{
+    const t=i/rate,j=Math.min(c.mel.length-1,Math.floor(t/c.len)), u=t-j*c.len;
+    const env=Math.min(1,u*110,(c.len-u)*110);
+    const main=.32*Math.sin(2*Math.PI*hz(c.mel[j])*u)+.07*Math.sin(4*Math.PI*hz(c.mel[j])*u);
+    const bass=c.bass?.[j] ? .52*Math.sin(2*Math.PI*hz(c.bass[j])*u):0;
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    return env*(main+bass+(c.noise ? .045*(seed/4294967296*2-1):0));
+  });
+  return c.phase?[a,a.map(x=>-x)]:[a];
+}
+
+for(const c of referenceCases) test('melodia de referência: '+c.label,()=>{
+  const r=detectLead(renderFixture(c),rate,{focus:c.focus});
+  const detected=c.mel.map((m,i)=>r.notes[Math.floor((i+.5)*c.len/r.secondsPerFrame)]);
+  assert.deepEqual(detected,c.mel);
+});

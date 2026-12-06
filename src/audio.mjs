@@ -8,14 +8,14 @@ export const presets = {
 const mix = (a,b,t) => a+(b-a)*t;
 const cap = (x,l,h) => Math.min(h, Math.max(l,x));
 
-export function renderRetro(channels, sampleRate, key, amount = .8) {
+export function renderRetro(channels, sampleRate, key, amount = .8, options) {
   const p = presets[key];
   if (!p || !Number.isFinite(sampleRate) || sampleRate <= 0 || !channels.length ||
       channels.length > 2 || !channels[0].length ||
       channels.some(c => c.length !== channels[0].length)) throw new RangeError('Áudio ou preset inválido');
   amount = cap(Number.isFinite(amount) ? amount : .8, 0, 1);
   if (!amount) return channels.map(c => new Float32Array(c));
-  if (key === 'chiptune') return renderChiptune(channels, sampleRate, amount);
+  if (key === 'chiptune') return renderChiptune(channels, sampleRate, amount, options);
   const target = Math.min(p.rate, sampleRate);
   const alpha = 1-Math.exp(-2 * Math.PI * Math.min(p.lowpass, sampleRate * .42) / sampleRate);
   const steps = 2 ** (p.depth-1);

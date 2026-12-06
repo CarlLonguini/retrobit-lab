@@ -13,7 +13,7 @@ WAV, MP3 e outros formatos funcionam quando o navegador consegue decodificá-los
 
 ## Como soa
 
-**Recriar melodia:** detecta uma nota dominante por trecho e a toca com ondas de pulso e triângulo. Em 100%, você ouve só os sintetizadores. É uma interpretação de uma linha por vez, não separação de instrumentos, transcrição completa ou conversão para MIDI. Acordes e mixagens densas podem gerar notas diferentes da gravação. Melodia isolada, assobio ou instrumento solo costumam dar um resultado mais fiel.
+**Recriar melodia:** detecta uma nota dominante por trecho e a toca com ondas de pulso e triângulo. Em 100%, você ouve só os sintetizadores. **Automático** mantém uma faixa de notas mais ampla. **Voz / melodia aguda** reduz o peso dos graves e ajuda quando o baixo compete com uma voz ou instrumento mais agudo. Não isola a voz. É uma interpretação de uma linha por vez, não separação de instrumentos, transcrição completa ou conversão para MIDI. Acordes e mixagens densas podem gerar notas diferentes da gravação. Melodia isolada, assobio ou instrumento solo costumam dar um resultado mais fiel.
 
 Os três efeitos tradicionais combinam redução efetiva da taxa de amostragem, quantização, filtro e saturação. Isso muda o timbre sem trocar a melodia ou a duração. O **WAV de saída é PCM de 16 bits**; já a quantização do efeito varia entre os presets. O app não converte música para MIDI nem emula um chip específico.
 
@@ -46,6 +46,10 @@ npm test
 ```
 
 Para um teste manual, clique em **Testar com áudio demo**, escolha um efeito, gere a versão retrô, ouça o original e o resultado e baixe o WAV.
+
+## Como a melodia é detectada
+
+O detector compara períodos candidatos com uma diferença normalizada, inspirada no [YIN](https://www.ee.columbia.edu/~dpwe/papers/deChevK02-yin.pdf), e escolhe a sequência mais estável sem impor uma escala. A ideia de manter candidatos por trecho antes de escolher o caminho vem do [pYIN](https://www.eecs.qmul.ac.uk/~simond/pub/2014/MauchDixon-PYIN-ICASSP2014.pdf), mas o código não implementa o modelo probabilístico completo. Os testes usam sinais sintéticos com notas conhecidas, incluindo notas rápidas, graves, estéreo em oposição e melodia com baixo forte. Eles verificam a nota no centro de cada segmento, não garantem a qualidade em músicas reais.
 
 ## Desenvolvimento
 

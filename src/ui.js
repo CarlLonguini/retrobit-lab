@@ -1,6 +1,6 @@
 const get=id=>document.getElementById(id);
 const file=get('file'), drop=get('drop'), presetGroup=get('presets'), orig=get('original'), fx=get('processed');
-const slider=get('amount'), convert=get('convert'), save=get('save'), status=get('status');
+const focus=get('lead-focus'), slider=get('amount'), convert=get('convert'), save=get('save'), status=get('status');
 const ctxType=window.AudioContext || window.webkitAudioContext;
 let ctx, input, preset='chiptune', originalUrl, resultUrl, counter=0, working=false;
 const announce=(msg,error=false)=>{status.textContent=msg;status.classList.toggle('error',error);};
@@ -77,6 +77,7 @@ get('demo').addEventListener('click',()=>{
 const mixes={chiptune:100,effects:80};
 const mixKey=()=>preset==='chiptune'?'chiptune':'effects';
 function selection(){
+  get('focus-group').hidden=preset!=='chiptune';
   slider.value=String(mixes[mixKey()]); get('meter').value=slider.value+'%';
   get('presetinfo').textContent=presets[preset].detail;
   for(const btn of presetGroup.children) btn.setAttribute('aria-pressed',String(btn.dataset.key===preset));
@@ -94,14 +95,15 @@ selection();
 slider.addEventListener('input',()=>{
   mixes[mixKey()]=Number(slider.value);get('meter').value=slider.value+'%';if(!convert.disabled||working)invalidate();
 });
+focus.addEventListener('change',()=>{if(!convert.disabled||working)invalidate();});
 convert.addEventListener('click',async()=>{
   if(!input||working)return;
-  const ticket=++counter, amount=Number(slider.value)/100, chosen=preset;
+  const ticket=++counter, amount=Number(slider.value)/100, chosen=preset, leadFocus=focus.value||'auto';
   working=true;convert.disabled=true;clearResult();announce('Gerando versão retrô…');
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   if(ticket!==counter)return;
   try{
-    const data=renderRetro(input.channels,input.rate,chosen,amount);
+    const data=renderRetro(input.channels,input.rate,chosen,amount,{focus:leadFocus});
     resultUrl=URL.createObjectURL(new Blob([encodeWav16(data,input.rate)],{type:'audio/wav'}));
     fx.src=resultUrl;fx.hidden=false;get('fx-empty').hidden=true;
     save.href=resultUrl;save.download=(input.name.replace(/\.[^.]+$/,'')||'audio')+'-retrobit.wav';save.hidden=false;

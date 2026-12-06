@@ -6,7 +6,7 @@
 <meta name="description" content="Transforme áudio com uma textura retrô inspirada nos consoles de 16 bits. Tudo no navegador.">
 <title>RetroBit Lab — Áudio com textura de videogame</title>
 <style>
-:root{color-scheme:dark;--bg:#0d101c;--panel:#171b2b;--line:#343a52;--paper:#f5f3ff;--muted:#bbbfd4;--hot:#c4ff79;--pink:#ffa6d7;--cyan:#8cdfeb;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 8%,#252039 0,transparent 43%),var(--bg);color:var(--paper)}main{max-width:1100px;margin:auto;padding:34px clamp(16px,5vw,60px)}.mono,.eyebrow,.tag,output,footer{font-family:ui-monospace,Consolas,monospace}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800}.brand{letter-spacing:-.045em;font-size:1.3rem}.brand i{font-style:normal;color:var(--hot)}.tag{border:1px solid #425737;padding:7px 10px;font-size:.72rem;color:var(--hot);letter-spacing:.11em}.hero{display:grid;grid-template-columns:1.5fr .9fr;align-items:center;gap:24px;padding:54px 0 39px}.eyebrow{text-transform:uppercase;color:var(--cyan);letter-spacing:.14em;font-size:.76rem;font-weight:800}h1{font-size:clamp(2.35rem,6.7vw,5.35rem);line-height:.97;letter-spacing:-.075em;margin:12px 0 14px}h1 span{color:var(--hot)}p{line-height:1.55}.hero p{margin:0;color:var(--muted);max-width:44ch}.signal{height:144px;border:1px solid var(--line);padding:16px;border-radius:12px;background-color:#111423;background-image:linear-gradient(#a3b6ef12 1px, transparent 1px),linear-gradient(90deg,#a3b6ef12 1px,transparent 1px);background-size:16px 16px;display:flex;flex-direction:column;justify-content:space-between}.signal small{color:var(--muted)}canvas{width:100%;height:84px;display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:clamp(15px,3vw,25px);min-width:0}.card h2{margin:4px 0 12px;letter-spacing:-.04em;font-size:1.3rem}.drop{min-height:119px;display:grid;place-items:center;text-align:center;align-content:center;gap:6px;border:1px dashed #667596;border-radius:9px;padding:12px;background:#111522;cursor:pointer}.drop:hover,.drop.over,.drop:focus-within{border-color:var(--cyan);background:#202742}.drop span{color:var(--muted);font-size:.82rem}button,.btn{display:inline-flex;justify-content:center;align-items:center;font:inherit;font-size:.92rem;font-weight:750;color:var(--paper);background:#262c40;border:1px solid #535b77;border-radius:8px;padding:10px 13px;cursor:pointer;text-decoration:none;min-height:43px}.btn[hidden]{display:none}button:disabled{opacity:.48;cursor:not-allowed}.primary{background:var(--hot);border-color:var(--hot);color:#121a0f}button:hover:not(:disabled),.btn:hover{filter:brightness(1.14)}:where(button,a,input,.drop):focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.meta{color:var(--muted);min-height:1.5em;overflow-wrap:anywhere;font-size:.86rem;margin-bottom:0}.presets{display:flex;gap:7px;flex-wrap:wrap}.presets button{flex:1;white-space:nowrap}.presets [aria-pressed=true]{border-color:var(--pink);color:var(--pink);background:#38283d}.slider{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.9rem;margin-top:12px}output{color:var(--hot)}input[type=range]{display:block;width:100%;margin:8px 0 0;accent-color:var(--hot)}.result{margin-top:16px}.players{display:grid;grid-template-columns:1fr 1fr;gap:12px}.player{min-width:0;background:#101422;padding:12px;border-radius:9px}.player p{margin:0 0 8px;font-size:.87rem;color:var(--muted)}audio{width:100%;display:block}audio[hidden]{display:none}.status{margin:12px 0 0;min-height:1.5em;font-size:.9rem;color:var(--muted)}.status.error{color:#ffb2bb}footer{margin-top:25px;color:var(--muted);font-size:.74rem;line-height:1.6}footer p{margin:5px 0}@media(max-width:710px){.hero,.grid,.players{grid-template-columns:1fr}.hero{padding:38px 0 25px;gap:18px}.signal{height:106px}canvas{height:56px}}@media(max-width:365px){.presets button{font-size:.78rem;padding-inline:8px}}[hidden]{display:none!important}
+:root{color-scheme:dark;--bg:#0d101c;--panel:#171b2b;--line:#343a52;--paper:#f5f3ff;--muted:#bbbfd4;--hot:#c4ff79;--pink:#ffa6d7;--cyan:#8cdfeb;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 8%,#252039 0,transparent 43%),var(--bg);color:var(--paper)}main{max-width:1100px;margin:auto;padding:34px clamp(16px,5vw,60px)}.mono,.eyebrow,.tag,output,footer{font-family:ui-monospace,Consolas,monospace}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800}.brand{letter-spacing:-.045em;font-size:1.3rem}.brand i{font-style:normal;color:var(--hot)}.tag{border:1px solid #425737;padding:7px 10px;font-size:.72rem;color:var(--hot);letter-spacing:.11em}.hero{display:grid;grid-template-columns:1.5fr .9fr;align-items:center;gap:24px;padding:54px 0 39px}.eyebrow{text-transform:uppercase;color:var(--cyan);letter-spacing:.14em;font-size:.76rem;font-weight:800}h1{font-size:clamp(2.35rem,6.7vw,5.35rem);line-height:.97;letter-spacing:-.075em;margin:12px 0 14px}h1 span{color:var(--hot)}p{line-height:1.55}.hero p{margin:0;color:var(--muted);max-width:44ch}.signal{height:144px;border:1px solid var(--line);padding:16px;border-radius:12px;background-color:#111423;background-image:linear-gradient(#a3b6ef12 1px, transparent 1px),linear-gradient(90deg,#a3b6ef12 1px,transparent 1px);background-size:16px 16px;display:flex;flex-direction:column;justify-content:space-between}.signal small{color:var(--muted)}canvas{width:100%;height:84px;display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:clamp(15px,3vw,25px);min-width:0}.card h2{margin:4px 0 12px;letter-spacing:-.04em;font-size:1.3rem}.drop{min-height:119px;display:grid;place-items:center;text-align:center;align-content:center;gap:6px;border:1px dashed #667596;border-radius:9px;padding:12px;background:#111522;cursor:pointer}.drop:hover,.drop.over,.drop:focus-within{border-color:var(--cyan);background:#202742}.drop span{color:var(--muted);font-size:.82rem}button,.btn{display:inline-flex;justify-content:center;align-items:center;font:inherit;font-size:.92rem;font-weight:750;color:var(--paper);background:#262c40;border:1px solid #535b77;border-radius:8px;padding:10px 13px;cursor:pointer;text-decoration:none;min-height:43px}.btn[hidden]{display:none}button:disabled{opacity:.48;cursor:not-allowed}.primary{background:var(--hot);border-color:var(--hot);color:#121a0f}button:hover:not(:disabled),.btn:hover{filter:brightness(1.14)}:where(button,a,input,.drop):focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.meta{color:var(--muted);min-height:1.5em;overflow-wrap:anywhere;font-size:.86rem;margin-bottom:0}.presets{display:flex;gap:7px;flex-wrap:wrap}.presets button{flex:1;white-space:nowrap}.presets [aria-pressed=true]{border-color:var(--pink);color:var(--pink);background:#38283d}.focus-control{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px;font-size:.9rem;font-weight:700}.focus-control select{min-height:36px;padding:6px 8px;border:1px solid var(--line);border-radius:7px;background:#111522;color:var(--paper);font:inherit}.slider{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.9rem;margin-top:12px}output{color:var(--hot)}input[type=range]{display:block;width:100%;margin:8px 0 0;accent-color:var(--hot)}.result{margin-top:16px}.players{display:grid;grid-template-columns:1fr 1fr;gap:12px}.player{min-width:0;background:#101422;padding:12px;border-radius:9px}.player p{margin:0 0 8px;font-size:.87rem;color:var(--muted)}audio{width:100%;display:block}audio[hidden]{display:none}.status{margin:12px 0 0;min-height:1.5em;font-size:.9rem;color:var(--muted)}.status.error{color:#ffb2bb}footer{margin-top:25px;color:var(--muted);font-size:.74rem;line-height:1.6}footer p{margin:5px 0}@media(max-width:710px){.hero,.grid,.players{grid-template-columns:1fr}.hero{padding:38px 0 25px;gap:18px}.signal{height:106px}canvas{height:56px}}@media(max-width:365px){.presets button{font-size:.78rem;padding-inline:8px}}[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -27,6 +27,7 @@
       <div class="eyebrow" aria-hidden="true">02 / Efeito</div><h2 id="fx-title">Escolha o estilo</h2>
       <div id="presets" class="presets" role="group" aria-label="Estilos retrô"></div>
       <p id="presetinfo" class="meta"></p>
+      <div id="focus-group" class="focus-control"><label for="lead-focus">Priorizar</label><select id="lead-focus"><option value="auto">Automático</option><option value="treble">Voz / melodia aguda</option></select></div>
       <div class="slider"><label for="amount">Intensidade</label><output for="amount" id="meter">100%</output></div>
       <input id="amount" type="range" min="0" max="100" value="100">
       <div class="actions"><button id="convert" class="primary" type="button" disabled>Gerar versão retrô</button></div>
@@ -42,74 +43,124 @@
   <footer><p>A recriação segue uma linha melódica por vez. Acordes, vozes e arranjos densos podem gerar notas diferentes da gravação.</p><p>RetroBit Lab / HTML, CSS e Web Audio</p></footer>
 </main>
 <script>const DETECT_RATE = 6000;
-const HOP = 240;
-const WINDOW = 384;
-const MIN_LAG = 7;
-const MAX_LAG = 84;
+const HOP = 120;
+const WINDOW = 220;
+const MIN_LAG = 5;
+const MAX_LAG = 136;
 const toneHz = note => 440 * 2 ** ((note - 69) / 12);
 
-function detectLead(channels, rate) {
-  if (!channels.length || !channels[0].length || !Number.isFinite(rate) || rate < DETECT_RATE ||
-      channels.length > 2 || channels.some(c => c.length !== channels[0].length)) {
-    throw new RangeError('Áudio inválido para detectar a melodia.');
+function prepareLead(channels, rate, focus) {
+  const [left, right = left] = channels;
+  const ratio = rate / DETECT_RATE;
+  const out = new Float32Array(Math.ceil(left.length / ratio));
+  let cross=0, lEnergy=0, rEnergy=0;
+  for (let i=0;i<left.length;i+=Math.max(1,Math.floor(rate/1000))) {
+    cross+=left[i]*right[i]; lEnergy+=left[i]**2; rEnergy+=right[i]**2;
   }
-  const [first, second = first] = channels, ratio = rate / DETECT_RATE;
-  const reduced = new Float32Array(Math.ceil(first.length / ratio));
-  let low = 0, previous = 0, high = 0;
-  const lowCoef = 1 - Math.exp(-2 * Math.PI * 1250 / rate);
-  const highCoef = Math.exp(-2 * Math.PI * 85 / DETECT_RATE);
-  for (let i=0,k=0;i<reduced.length;i++) {
-    const end = Math.min(first.length, Math.floor((i + 1) * ratio));
-    let acc = 0, count = 0;
-    for (; k < end; k++, count++) {
-      low += lowCoef * ((first[k] + second[k]) * .5 - low);
-      acc += low;
+  // A centered stereo average can erase a strongly phase-inverted lead.
+  const single = cross < -.48*Math.sqrt(lEnergy*rEnergy) ? (lEnergy>=rEnergy ? left : right) : null;
+  const lowCoef = 1-Math.exp(-2*Math.PI*1450/rate);
+  const highCoef = Math.exp(-2*Math.PI*(focus==='treble'?265:43)/DETECT_RATE);
+  let low=0, high=0, high2=0, previous=0, previous2=0;
+  for(let j=0,k=0;j<out.length;j++){
+    const end=Math.min(left.length,Math.floor((j+1)*ratio));
+    let sum=0,count=0;
+    for(;k<end;k++,count++){
+      const x=single ? single[k] : .5*(left[k]+right[k]);
+      low+=lowCoef*(x-low);sum+=low;
     }
-    const value = count ? acc / count : low;
-    high = highCoef * (high + value - previous);
-    reduced[i] = high;
-    previous = value;
+    const v=count?sum/count:low;
+    high=highCoef*(high+v-previous);
+    previous=v;
+    high2=highCoef*(high2+high-previous2);previous2=high;
+    out[j]=focus==='treble'?high2:high;
   }
-  const notes = new Array(Math.ceil(reduced.length / HOP)).fill(null);
-  const score = new Float64Array(MAX_LAG + 2);
-  for (let frame=0;frame<notes.length;frame++) {
-    const center = frame * HOP + (HOP >> 1);
-    const start = Math.max(0, center - (WINDOW >> 1));
-    const length = Math.min(WINDOW, reduced.length - start);
-    if (length < 140) continue;
-    let power=0;
-    for (let i=0;i<length;i++) power += reduced[start+i] ** 2;
-    if (power / length < .000035) continue;
-    let max=0;
-    score.fill(0);
-    const upper = Math.min(MAX_LAG, Math.floor(length / 2));
-    for (let lag=MIN_LAG;lag<=upper+1;lag++){
-      let xy=0, xx=0, yy=0;
-      for(let i=0;i<length-lag;i++){
-        const x=reduced[start+i],y=reduced[start+i+lag];
-        xy += x*y; xx += x*x; yy += y*y;
-      }
-      score[lag] = xy / Math.sqrt(xx*yy || 1);
-      if (score[lag] > max && lag > MIN_LAG && lag<=upper) max=score[lag];
-    }
-    for(let lag=MIN_LAG+1;lag<=upper;lag++){
-      const s=score[lag], left=score[lag-1], right=score[lag+1];
-      if(s<Math.max(.70,max*.88)||s<left||s<right)continue;
-      const curvature=left-2*s+right;
-      const sub=curvature ? Math.max(-.5,Math.min(.5,.5*(left-right)/curvature)) : 0;
-      const note=Math.round(69+12*Math.log2(DETECT_RATE/(lag+sub)/440));
-      if(note>=38&&note<=90) notes[frame]=note;
-      break;
-    }
-  }
-  const cleaned=notes.map((note,i)=>i>0&&i+1<notes.length&&notes[i-1]!==null&&notes[i-1]===notes[i+1]?notes[i-1]:note);
-  return { notes:cleaned, secondsPerFrame:HOP/DETECT_RATE };
+  return out;
 }
 
-function renderChiptune(channels, rate, amount=1) {
+// Normalized difference (YIN-style), keeping several candidates instead of locking on the first peak.
+function pickFrame(x, center, focus, d) {
+  const start=center-((WINDOW+MAX_LAG+1)>>1);
+  const width=x.length < WINDOW+MAX_LAG+1 ? Math.floor(x.length*.60) : WINDOW;
+  if(width<96) return [{note:null,cost:0}];
+  let energy=0;
+  for(let i=0;i<width;i++){
+    const v=x[start+i]??0;energy+=v*v;
+  }
+  if(energy/width<.000018) return [{note:null,cost:0}];
+  let cumulative=0;
+  const lagMax=focus==='treble'?54:MAX_LAG;
+  const edge=Math.min(lagMax+1,Math.floor(x.length*.4));
+  for(let lag=1;lag<=edge;lag++){
+    let sum=0;
+    for(let i=0;i<width;i++) {
+      const a=x[start+i]??0,b=x[start+i+lag]??0,delta=a-b;
+      sum+=delta*delta;
+    }
+    cumulative+=sum;
+    d[lag]=cumulative?sum*lag/cumulative:1;
+  }
+  const best=new Map();
+  let min=1, first=0;
+  for(let lag=MIN_LAG;lag<edge;lag++){
+    const v=d[lag], a=d[lag-1], b=d[lag+1];
+    if(v>.48||v>a||v>b)continue;
+    const curv=a-2*v+b;
+    const delta=curv?Math.max(-.5,Math.min(.5,.5*(a-b)/curv)):0;
+    const note=Math.round(69+12*Math.log2(DETECT_RATE/(lag+delta)/440));
+    if (note<(focus==='treble'?55:29)||note>86)continue;
+    if(!first && v<.26)first=lag;
+    min=Math.min(min,v);
+    const cost=v*2.8+lag*.0028+(first&&lag/first>1.6?.38:0);
+    if(!best.has(note)||best.get(note)>cost) best.set(note,cost);
+  }
+  const notes=[...best].map(([note,cost])=>({note,cost})).sort((a,b)=>a.cost-b.cost).slice(0,7);
+  notes.push({note:null,cost:Math.max(.42,1.35-min)});
+  return notes;
+}
+
+function linkCost(a,b) {
+  if(a===null&&b===null)return 0;
+  if(a===null||b===null)return .16;
+  const jump=Math.abs(a-b);
+  return jump===0?0:Math.min(.72,.075+.038*jump)+(jump===12?.20:0);
+}
+
+function detectLead(channels, rate, {focus='auto'}={}) {
+  if(!channels.length||!channels[0].length||!Number.isFinite(rate)||rate<DETECT_RATE||
+     channels.length>2||channels.some(c=>c.length!==channels[0].length)||
+     !['auto','treble'].includes(focus)) throw new RangeError('Áudio inválido para detectar a melodia.');
+  const filtered=prepareLead(channels,rate,focus);
+  const count=Math.ceil(filtered.length/HOP), d=new Float64Array(MAX_LAG+2);
+  const frames=new Array(count), links=new Array(count);
+  let prev=[{note:null,cost:0}], prevCosts=new Float64Array(1);
+  for(let i=0;i<count;i++){
+    const frame=pickFrame(filtered,i*HOP+(HOP>>1),focus,d);
+    const cost=new Float64Array(frame.length), link=new Uint8Array(frame.length);
+    let frameBest=Infinity;
+    for(let k=0;k<frame.length;k++){
+      let best=Infinity;
+      for(let j=0;j<prev.length;j++){
+        const score=prevCosts[j]+linkCost(prev[j].note,frame[k].note);
+        if(score<best){best=score;link[k]=j;}
+      }
+      cost[k]=best+frame[k].cost;frameBest=Math.min(frameBest,cost[k]);
+    }
+    for(let k=0;k<cost.length;k++)cost[k]-=frameBest;
+    frames[i]=frame;links[i]=link;prev=frame;prevCosts=cost;
+  }
+  const track=new Array(count);
+  let best=prevCosts.indexOf(0);
+  for(let i=count-1;i>=0;i--){
+    track[i]=frames[i][best].note;best=links[i][best];
+  }
+  const notes=track.map((n,i)=>i>0&&i+1<count&&track[i-1]===track[i+1] ? track[i-1] : n);
+  return {notes,secondsPerFrame:HOP/DETECT_RATE};
+}
+function renderChiptune(channels, rate, amount=1, options) {
   const depth = Number.isFinite(amount) ? Math.max(0,Math.min(1,amount)) : 1;
   if (depth===0) return channels.map(c=>new Float32Array(c));
-  const {notes,secondsPerFrame} = detectLead(channels,rate);
+  const {notes,secondsPerFrame} = detectLead(channels,rate,options);
   if(!notes.some(n=>n!==null)){
     throw new Error('Não encontrei uma melodia clara. Tente uma faixa mais simples ou use um dos outros efeitos.');
   }
@@ -140,14 +191,14 @@ const presets = {
 const mix = (a,b,t) => a+(b-a)*t;
 const cap = (x,l,h) => Math.min(h, Math.max(l,x));
 
-function renderRetro(channels, sampleRate, key, amount = .8) {
+function renderRetro(channels, sampleRate, key, amount = .8, options) {
   const p = presets[key];
   if (!p || !Number.isFinite(sampleRate) || sampleRate <= 0 || !channels.length ||
       channels.length > 2 || !channels[0].length ||
       channels.some(c => c.length !== channels[0].length)) throw new RangeError('Áudio ou preset inválido');
   amount = cap(Number.isFinite(amount) ? amount : .8, 0, 1);
   if (!amount) return channels.map(c => new Float32Array(c));
-  if (key === 'chiptune') return renderChiptune(channels, sampleRate, amount);
+  if (key === 'chiptune') return renderChiptune(channels, sampleRate, amount, options);
   const target = Math.min(p.rate, sampleRate);
   const alpha = 1-Math.exp(-2 * Math.PI * Math.min(p.lowpass, sampleRate * .42) / sampleRate);
   const steps = 2 ** (p.depth-1);
@@ -203,7 +254,7 @@ function demo(sampleRate) {
 
 const get=id=>document.getElementById(id);
 const file=get('file'), drop=get('drop'), presetGroup=get('presets'), orig=get('original'), fx=get('processed');
-const slider=get('amount'), convert=get('convert'), save=get('save'), status=get('status');
+const focus=get('lead-focus'), slider=get('amount'), convert=get('convert'), save=get('save'), status=get('status');
 const ctxType=window.AudioContext || window.webkitAudioContext;
 let ctx, input, preset='chiptune', originalUrl, resultUrl, counter=0, working=false;
 const announce=(msg,error=false)=>{status.textContent=msg;status.classList.toggle('error',error);};
@@ -280,6 +331,7 @@ get('demo').addEventListener('click',()=>{
 const mixes={chiptune:100,effects:80};
 const mixKey=()=>preset==='chiptune'?'chiptune':'effects';
 function selection(){
+  get('focus-group').hidden=preset!=='chiptune';
   slider.value=String(mixes[mixKey()]); get('meter').value=slider.value+'%';
   get('presetinfo').textContent=presets[preset].detail;
   for(const btn of presetGroup.children) btn.setAttribute('aria-pressed',String(btn.dataset.key===preset));
@@ -297,14 +349,15 @@ selection();
 slider.addEventListener('input',()=>{
   mixes[mixKey()]=Number(slider.value);get('meter').value=slider.value+'%';if(!convert.disabled||working)invalidate();
 });
+focus.addEventListener('change',()=>{if(!convert.disabled||working)invalidate();});
 convert.addEventListener('click',async()=>{
   if(!input||working)return;
-  const ticket=++counter, amount=Number(slider.value)/100, chosen=preset;
+  const ticket=++counter, amount=Number(slider.value)/100, chosen=preset, leadFocus=focus.value||'auto';
   working=true;convert.disabled=true;clearResult();announce('Gerando versão retrô…');
   await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
   if(ticket!==counter)return;
   try{
-    const data=renderRetro(input.channels,input.rate,chosen,amount);
+    const data=renderRetro(input.channels,input.rate,chosen,amount,{focus:leadFocus});
     resultUrl=URL.createObjectURL(new Blob([encodeWav16(data,input.rate)],{type:'audio/wav'}));
     fx.src=resultUrl;fx.hidden=false;get('fx-empty').hidden=true;
     save.href=resultUrl;save.download=(input.name.replace(/\.[^.]+$/,'')||'audio')+'-retrobit.wav';save.hidden=false;

@@ -1,72 +1,122 @@
 const DETECT_RATE = 6000;
-const HOP = 240;
-const WINDOW = 384;
-const MIN_LAG = 7;
-const MAX_LAG = 84;
+const HOP = 120;
+const WINDOW = 220;
+const MIN_LAG = 5;
+const MAX_LAG = 136;
 const toneHz = note => 440 * 2 ** ((note - 69) / 12);
 
-export function detectLead(channels, rate) {
-  if (!channels.length || !channels[0].length || !Number.isFinite(rate) || rate < DETECT_RATE ||
-      channels.length > 2 || channels.some(c => c.length !== channels[0].length)) {
-    throw new RangeError('Áudio inválido para detectar a melodia.');
+function prepareLead(channels, rate, focus) {
+  const [left, right = left] = channels;
+  const ratio = rate / DETECT_RATE;
+  const out = new Float32Array(Math.ceil(left.length / ratio));
+  let cross=0, lEnergy=0, rEnergy=0;
+  for (let i=0;i<left.length;i+=Math.max(1,Math.floor(rate/1000))) {
+    cross+=left[i]*right[i]; lEnergy+=left[i]**2; rEnergy+=right[i]**2;
   }
-  const [first, second = first] = channels, ratio = rate / DETECT_RATE;
-  const reduced = new Float32Array(Math.ceil(first.length / ratio));
-  let low = 0, previous = 0, high = 0;
-  const lowCoef = 1 - Math.exp(-2 * Math.PI * 1250 / rate);
-  const highCoef = Math.exp(-2 * Math.PI * 85 / DETECT_RATE);
-  for (let i=0,k=0;i<reduced.length;i++) {
-    const end = Math.min(first.length, Math.floor((i + 1) * ratio));
-    let acc = 0, count = 0;
-    for (; k < end; k++, count++) {
-      low += lowCoef * ((first[k] + second[k]) * .5 - low);
-      acc += low;
+  // A centered stereo average can erase a strongly phase-inverted lead.
+  const single = cross < -.48*Math.sqrt(lEnergy*rEnergy) ? (lEnergy>=rEnergy ? left : right) : null;
+  const lowCoef = 1-Math.exp(-2*Math.PI*1450/rate);
+  const highCoef = Math.exp(-2*Math.PI*(focus==='treble'?265:43)/DETECT_RATE);
+  let low=0, high=0, high2=0, previous=0, previous2=0;
+  for(let j=0,k=0;j<out.length;j++){
+    const end=Math.min(left.length,Math.floor((j+1)*ratio));
+    let sum=0,count=0;
+    for(;k<end;k++,count++){
+      const x=single ? single[k] : .5*(left[k]+right[k]);
+      low+=lowCoef*(x-low);sum+=low;
     }
-    const value = count ? acc / count : low;
-    high = highCoef * (high + value - previous);
-    reduced[i] = high;
-    previous = value;
+    const v=count?sum/count:low;
+    high=highCoef*(high+v-previous);
+    previous=v;
+    high2=highCoef*(high2+high-previous2);previous2=high;
+    out[j]=focus==='treble'?high2:high;
   }
-  const notes = new Array(Math.ceil(reduced.length / HOP)).fill(null);
-  const score = new Float64Array(MAX_LAG + 2);
-  for (let frame=0;frame<notes.length;frame++) {
-    const center = frame * HOP + (HOP >> 1);
-    const start = Math.max(0, center - (WINDOW >> 1));
-    const length = Math.min(WINDOW, reduced.length - start);
-    if (length < 140) continue;
-    let power=0;
-    for (let i=0;i<length;i++) power += reduced[start+i] ** 2;
-    if (power / length < .000035) continue;
-    let max=0;
-    score.fill(0);
-    const upper = Math.min(MAX_LAG, Math.floor(length / 2));
-    for (let lag=MIN_LAG;lag<=upper+1;lag++){
-      let xy=0, xx=0, yy=0;
-      for(let i=0;i<length-lag;i++){
-        const x=reduced[start+i],y=reduced[start+i+lag];
-        xy += x*y; xx += x*x; yy += y*y;
-      }
-      score[lag] = xy / Math.sqrt(xx*yy || 1);
-      if (score[lag] > max && lag > MIN_LAG && lag<=upper) max=score[lag];
-    }
-    for(let lag=MIN_LAG+1;lag<=upper;lag++){
-      const s=score[lag], left=score[lag-1], right=score[lag+1];
-      if(s<Math.max(.70,max*.88)||s<left||s<right)continue;
-      const curvature=left-2*s+right;
-      const sub=curvature ? Math.max(-.5,Math.min(.5,.5*(left-right)/curvature)) : 0;
-      const note=Math.round(69+12*Math.log2(DETECT_RATE/(lag+sub)/440));
-      if(note>=38&&note<=90) notes[frame]=note;
-      break;
-    }
-  }
-  const cleaned=notes.map((note,i)=>i>0&&i+1<notes.length&&notes[i-1]!==null&&notes[i-1]===notes[i+1]?notes[i-1]:note);
-  return { notes:cleaned, secondsPerFrame:HOP/DETECT_RATE };
+  return out;
 }
 
-export function renderChiptune(channels, rate, amount=1) {
+// Normalized difference (YIN-style), keeping several candidates instead of locking on the first peak.
+function pickFrame(x, center, focus, d) {
+  const start=center-((WINDOW+MAX_LAG+1)>>1);
+  const width=x.length < WINDOW+MAX_LAG+1 ? Math.floor(x.length*.60) : WINDOW;
+  if(width<96) return [{note:null,cost:0}];
+  let energy=0;
+  for(let i=0;i<width;i++){
+    const v=x[start+i]??0;energy+=v*v;
+  }
+  if(energy/width<.000018) return [{note:null,cost:0}];
+  let cumulative=0;
+  const lagMax=focus==='treble'?54:MAX_LAG;
+  const edge=Math.min(lagMax+1,Math.floor(x.length*.4));
+  for(let lag=1;lag<=edge;lag++){
+    let sum=0;
+    for(let i=0;i<width;i++) {
+      const a=x[start+i]??0,b=x[start+i+lag]??0,delta=a-b;
+      sum+=delta*delta;
+    }
+    cumulative+=sum;
+    d[lag]=cumulative?sum*lag/cumulative:1;
+  }
+  const best=new Map();
+  let min=1, first=0;
+  for(let lag=MIN_LAG;lag<edge;lag++){
+    const v=d[lag], a=d[lag-1], b=d[lag+1];
+    if(v>.48||v>a||v>b)continue;
+    const curv=a-2*v+b;
+    const delta=curv?Math.max(-.5,Math.min(.5,.5*(a-b)/curv)):0;
+    const note=Math.round(69+12*Math.log2(DETECT_RATE/(lag+delta)/440));
+    if (note<(focus==='treble'?55:29)||note>86)continue;
+    if(!first && v<.26)first=lag;
+    min=Math.min(min,v);
+    const cost=v*2.8+lag*.0028+(first&&lag/first>1.6?.38:0);
+    if(!best.has(note)||best.get(note)>cost) best.set(note,cost);
+  }
+  const notes=[...best].map(([note,cost])=>({note,cost})).sort((a,b)=>a.cost-b.cost).slice(0,7);
+  notes.push({note:null,cost:Math.max(.42,1.35-min)});
+  return notes;
+}
+
+function linkCost(a,b) {
+  if(a===null&&b===null)return 0;
+  if(a===null||b===null)return .16;
+  const jump=Math.abs(a-b);
+  return jump===0?0:Math.min(.72,.075+.038*jump)+(jump===12?.20:0);
+}
+
+export function detectLead(channels, rate, {focus='auto'}={}) {
+  if(!channels.length||!channels[0].length||!Number.isFinite(rate)||rate<DETECT_RATE||
+     channels.length>2||channels.some(c=>c.length!==channels[0].length)||
+     !['auto','treble'].includes(focus)) throw new RangeError('Áudio inválido para detectar a melodia.');
+  const filtered=prepareLead(channels,rate,focus);
+  const count=Math.ceil(filtered.length/HOP), d=new Float64Array(MAX_LAG+2);
+  const frames=new Array(count), links=new Array(count);
+  let prev=[{note:null,cost:0}], prevCosts=new Float64Array(1);
+  for(let i=0;i<count;i++){
+    const frame=pickFrame(filtered,i*HOP+(HOP>>1),focus,d);
+    const cost=new Float64Array(frame.length), link=new Uint8Array(frame.length);
+    let frameBest=Infinity;
+    for(let k=0;k<frame.length;k++){
+      let best=Infinity;
+      for(let j=0;j<prev.length;j++){
+        const score=prevCosts[j]+linkCost(prev[j].note,frame[k].note);
+        if(score<best){best=score;link[k]=j;}
+      }
+      cost[k]=best+frame[k].cost;frameBest=Math.min(frameBest,cost[k]);
+    }
+    for(let k=0;k<cost.length;k++)cost[k]-=frameBest;
+    frames[i]=frame;links[i]=link;prev=frame;prevCosts=cost;
+  }
+  const track=new Array(count);
+  let best=prevCosts.indexOf(0);
+  for(let i=count-1;i>=0;i--){
+    track[i]=frames[i][best].note;best=links[i][best];
+  }
+  const notes=track.map((n,i)=>i>0&&i+1<count&&track[i-1]===track[i+1] ? track[i-1] : n);
+  return {notes,secondsPerFrame:HOP/DETECT_RATE};
+}
+export function renderChiptune(channels, rate, amount=1, options) {
   const depth = Number.isFinite(amount) ? Math.max(0,Math.min(1,amount)) : 1;
   if (depth===0) return channels.map(c=>new Float32Array(c));
-  const {notes,secondsPerFrame} = detectLead(channels,rate);
+  const {notes,secondsPerFrame} = detectLead(channels,rate,options);
   if(!notes.some(n=>n!==null)){
     throw new Error('Não encontrei uma melodia clara. Tente uma faixa mais simples ou use um dos outros efeitos.');
   }
