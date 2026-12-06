@@ -2,7 +2,7 @@ const get=id=>document.getElementById(id);
 const file=get('file'), drop=get('drop'), presetGroup=get('presets'), orig=get('original'), fx=get('processed');
 const slider=get('amount'), convert=get('convert'), save=get('save'), status=get('status');
 const ctxType=window.AudioContext || window.webkitAudioContext;
-let ctx, input, preset='console', originalUrl, resultUrl, counter=0, working=false;
+let ctx, input, preset='chiptune', originalUrl, resultUrl, counter=0, working=false;
 const announce=(msg,error=false)=>{status.textContent=msg;status.classList.toggle('error',error);};
 function audioContext(){
   if (!ctxType) throw new Error('Este navegador não oferece suporte a Web Audio.');
@@ -74,7 +74,10 @@ get('demo').addEventListener('click',()=>{
     setInput(data,rate,'Demo RetroBit Lab.wav',url);
   }catch(e){convert.disabled=!input;announce(e.message,true);}
 });
+const mixes={chiptune:100,effects:80};
+const mixKey=()=>preset==='chiptune'?'chiptune':'effects';
 function selection(){
+  slider.value=String(mixes[mixKey()]); get('meter').value=slider.value+'%';
   get('presetinfo').textContent=presets[preset].detail;
   for(const btn of presetGroup.children) btn.setAttribute('aria-pressed',String(btn.dataset.key===preset));
 }
@@ -89,7 +92,7 @@ for(const [key,value] of Object.entries(presets)){
 }
 selection();
 slider.addEventListener('input',()=>{
-  get('meter').value=slider.value+'%';if(!convert.disabled||working)invalidate();
+  mixes[mixKey()]=Number(slider.value);get('meter').value=slider.value+'%';if(!convert.disabled||working)invalidate();
 });
 convert.addEventListener('click',async()=>{
   if(!input||working)return;

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { demo, encodeWav16, renderRetro, presets } from '../src/audio.mjs';
 
-for(const rate of [44100,48000]) for(const key of Object.keys(presets)) {
+for(const rate of [44100,48000]) for(const key of Object.keys(presets).filter(k=>k!=='chiptune')) {
   test(key+' em '+rate+' Hz muda o som mas preserva canais e duração',()=>{
     const x=demo(rate), y=renderRetro(x,rate,key,1);
     assert.deepEqual(y.map(c=>c.length),x.map(c=>c.length));

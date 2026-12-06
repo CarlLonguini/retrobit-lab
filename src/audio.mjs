@@ -1,4 +1,6 @@
+import { renderChiptune } from './chiptune.mjs';
 export const presets = {
+  chiptune: { name: 'Recriar melodia', detail: 'Detecta a linha principal e troca seu timbre por sintetizadores de videogame.' },
   console: { name: 'Console 16-bit', rate: 22050, depth: 12, lowpass: 7600, drive: 1.15, stereo: .85, detail: 'Agudos mais suaves e textura leve.' },
   portable: { name: 'Portátil', rate: 11025, depth: 8, lowpass: 3900, drive: 1.25, stereo: 0, detail: 'Mono, som compacto e granulação visível.' },
   arcade: { name: 'Fliperama', rate: 16000, depth: 10, lowpass: 6200, drive: 1.65, stereo: .65, detail: 'Mais impacto e saturação.' }
@@ -13,6 +15,7 @@ export function renderRetro(channels, sampleRate, key, amount = .8) {
       channels.some(c => c.length !== channels[0].length)) throw new RangeError('Áudio ou preset inválido');
   amount = cap(Number.isFinite(amount) ? amount : .8, 0, 1);
   if (!amount) return channels.map(c => new Float32Array(c));
+  if (key === 'chiptune') return renderChiptune(channels, sampleRate, amount);
   const target = Math.min(p.rate, sampleRate);
   const alpha = 1-Math.exp(-2 * Math.PI * Math.min(p.lowpass, sampleRate * .42) / sampleRate);
   const steps = 2 ** (p.depth-1);

@@ -52,3 +52,13 @@ test('importação chama o decodificador e erros não descartam a saída anterio
  await open('quebrado.wav',1);assert.match(els.status.textContent,/Não consegui abrir/);assert.equal(els.save.hidden,false);
  await open('longo.wav',2);assert.match(els.status.textContent,/3 minutos/);assert.equal(els.save.hidden,false);
 });
+
+test('recriação vem selecionada e gera uma prévia sem carregar áudio externo',async()=>{
+ const {els,blobs}=harness();
+ assert.equal(els.presets.children[0].attrs['aria-pressed'],'true');
+ els.demo.handlers.click();
+ await els.convert.handlers.click();
+ assert.equal(els.processed.hidden,false);
+ assert.match(els.status.textContent,/Versão retrô pronta/);
+ assert.equal(new DataView(await blobs.get(els.save.href).arrayBuffer()).getUint16(34,true),16);
+});
