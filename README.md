@@ -23,14 +23,31 @@ Os presets combinam redução efetiva da taxa de amostragem, quantização, filt
 
 A exportação mantém a taxa e o número de canais de trabalho da Web Audio API. A taxa na tabela é interna ao efeito, não a do WAV final.
 
-## Desenvolvimento
+## Rodar e testar localmente
 
-O HTML distribuído já inclui CSS e JavaScript. Depois de alterar `src/`, execute estes comandos com Node.js 20 ou superior:
+**Sem instalação:** no GitHub, clique em **Code → Download ZIP**, extraia a pasta e abra `index.html` no navegador. O botão **Testar com áudio demo** já funciona sem precisar de um arquivo seu.
+
+**Pelo terminal:** com o Node.js 20 ou superior, baixe o ZIP ou clone o projeto:
 
 ```sh
-node tools/build.mjs
-node --test
+git clone https://github.com/CarlLonguini/retrobit-lab.git
+cd retrobit-lab
+npm start
 ```
+
+Abra <http://127.0.0.1:8080> no navegador. O servidor só aceita conexões no próprio computador. Use **Ctrl+C** para parar. Não precisa rodar `npm install`: não há dependências externas. Se você baixou o ZIP, abra o terminal na pasta extraída em vez de usar `git clone`.
+
+Para executar os testes automatizados, abra outro terminal na pasta do projeto e rode:
+
+```sh
+npm test
+```
+
+Para um teste manual, clique em **Testar com áudio demo**, escolha um efeito, gere a versão retrô, ouça o original e o resultado e baixe o WAV.
+
+## Desenvolvimento
+
+O HTML distribuído já inclui CSS e JavaScript. Depois de alterar `src/`, rode `npm run build` para gerar `index.html` novamente.
 
 - `src/audio.mjs`: efeito, demo procedural e codificação WAV.
 - `src/ui.js`: importação, prévias e exportação no navegador.
