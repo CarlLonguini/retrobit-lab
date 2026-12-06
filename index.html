@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Transforme áudio com uma textura retrô inspirada nos consoles de 16 bits. Tudo no navegador.">
+<title>RetroBit Lab — Áudio com textura de videogame</title>
+<style>
+:root{color-scheme:dark;--bg:#0d101c;--panel:#171b2b;--line:#343a52;--paper:#f5f3ff;--muted:#bbbfd4;--hot:#c4ff79;--pink:#ffa6d7;--cyan:#8cdfeb;font-family:system-ui,sans-serif}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 8%,#252039 0,transparent 43%),var(--bg);color:var(--paper)}main{max-width:1100px;margin:auto;padding:34px clamp(16px,5vw,60px)}.mono,.eyebrow,.tag,output,footer{font-family:ui-monospace,Consolas,monospace}.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800}.brand{letter-spacing:-.045em;font-size:1.3rem}.brand i{font-style:normal;color:var(--hot)}.tag{border:1px solid #425737;padding:7px 10px;font-size:.72rem;color:var(--hot);letter-spacing:.11em}.hero{display:grid;grid-template-columns:1.5fr .9fr;align-items:center;gap:24px;padding:54px 0 39px}.eyebrow{text-transform:uppercase;color:var(--cyan);letter-spacing:.14em;font-size:.76rem;font-weight:800}h1{font-size:clamp(2.35rem,6.7vw,5.35rem);line-height:.97;letter-spacing:-.075em;margin:12px 0 14px}h1 span{color:var(--hot)}p{line-height:1.55}.hero p{margin:0;color:var(--muted);max-width:44ch}.signal{height:144px;border:1px solid var(--line);padding:16px;border-radius:12px;background-color:#111423;background-image:linear-gradient(#a3b6ef12 1px, transparent 1px),linear-gradient(90deg,#a3b6ef12 1px,transparent 1px);background-size:16px 16px;display:flex;flex-direction:column;justify-content:space-between}.signal small{color:var(--muted)}canvas{width:100%;height:84px;display:block}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.card{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:clamp(15px,3vw,25px);min-width:0}.card h2{margin:4px 0 12px;letter-spacing:-.04em;font-size:1.3rem}.drop{min-height:119px;display:grid;place-items:center;text-align:center;align-content:center;gap:6px;border:1px dashed #667596;border-radius:9px;padding:12px;background:#111522;cursor:pointer}.drop:hover,.drop.over,.drop:focus-within{border-color:var(--cyan);background:#202742}.drop span{color:var(--muted);font-size:.82rem}button,.btn{display:inline-flex;justify-content:center;align-items:center;font:inherit;font-size:.92rem;font-weight:750;color:var(--paper);background:#262c40;border:1px solid #535b77;border-radius:8px;padding:10px 13px;cursor:pointer;text-decoration:none;min-height:43px}.btn[hidden]{display:none}button:disabled{opacity:.48;cursor:not-allowed}.primary{background:var(--hot);border-color:var(--hot);color:#121a0f}button:hover:not(:disabled),.btn:hover{filter:brightness(1.14)}:where(button,a,input,.drop):focus-visible{outline:3px solid var(--cyan);outline-offset:3px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.meta{color:var(--muted);min-height:1.5em;overflow-wrap:anywhere;font-size:.86rem;margin-bottom:0}.presets{display:flex;gap:7px;flex-wrap:wrap}.presets button{flex:1;white-space:nowrap}.presets [aria-pressed=true]{border-color:var(--pink);color:var(--pink);background:#38283d}.slider{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:.9rem;margin-top:12px}output{color:var(--hot)}input[type=range]{display:block;width:100%;margin:8px 0 0;accent-color:var(--hot)}.result{margin-top:16px}.players{display:grid;grid-template-columns:1fr 1fr;gap:12px}.player{min-width:0;background:#101422;padding:12px;border-radius:9px}.player p{margin:0 0 8px;font-size:.87rem;color:var(--muted)}audio{width:100%;display:block}audio[hidden]{display:none}.status{margin:12px 0 0;min-height:1.5em;font-size:.9rem;color:var(--muted)}.status.error{color:#ffb2bb}footer{margin-top:25px;color:var(--muted);font-size:.74rem;line-height:1.6}footer p{margin:5px 0}@media(max-width:710px){.hero,.grid,.players{grid-template-columns:1fr}.hero{padding:38px 0 25px;gap:18px}.signal{height:106px}canvas{height:56px}}@media(max-width:365px){.presets button{font-size:.78rem;padding-inline:8px}}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+  <header class="bar"><div class="brand">▦ RetroBit<i>Lab</i></div><div class="tag">SEM UPLOAD</div></header>
+  <section class="hero">
+    <div><div class="eyebrow">Laboratório de áudio</div><h1>Som novo.<br><span>Era 16-bit.</span></h1><p>Deixe suas gravações com textura de videogame antigo. Compare com o original e exporte em WAV.</p></div>
+    <div class="signal"><small class="mono">MONITOR DE SINAL</small><canvas id="wave" width="600" height="180" aria-hidden="true"></canvas></div>
+  </section>
+  <div class="grid">
+    <section class="card" aria-labelledby="input-title">
+      <div class="eyebrow" aria-hidden="true">01 / Entrada</div><h2 id="input-title">Carregue um áudio</h2>
+      <label class="drop" id="drop"><strong>Escolha ou arraste um arquivo</strong><span>WAV, MP3, OGG e outros formatos compatíveis com o navegador</span><input class="sr" id="file" type="file" accept="audio/*,.ogg,.wav,.mp3,.m4a,.flac,.aac,.opus"></label>
+      <div class="actions"><button id="demo" type="button">Testar com áudio demo</button></div>
+      <p class="meta" id="meta">Até 32 MB e 3 minutos por arquivo.</p>
+    </section>
+    <section class="card" aria-labelledby="fx-title">
+      <div class="eyebrow" aria-hidden="true">02 / Efeito</div><h2 id="fx-title">Escolha o estilo</h2>
+      <div id="presets" class="presets" role="group" aria-label="Estilos retrô"></div>
+      <p id="presetinfo" class="meta"></p>
+      <div class="slider"><label for="amount">Intensidade</label><output for="amount" id="meter">80%</output></div>
+      <input id="amount" type="range" min="0" max="100" value="80">
+      <div class="actions"><button id="convert" class="primary" type="button" disabled>Gerar versão retrô</button></div>
+    </section>
+  </div>
+  <section class="card result" aria-labelledby="out-title">
+    <div class="eyebrow" aria-hidden="true">03 / Saída</div><h2 id="out-title">Compare o resultado</h2>
+    <div class="players"><div class="player"><p>Original</p><audio id="original" controls aria-label="Áudio original" hidden></audio><small id="orig-empty">Carregue um áudio para ouvir.</small></div>
+    <div class="player"><p>Versão retrô</p><audio id="processed" controls aria-label="Áudio retrô" hidden></audio><small id="fx-empty">Gere uma versão para ouvir.</small></div></div>
+    <div class="actions"><a id="save" class="btn primary" hidden>Baixar WAV 16-bit</a></div>
+    <p id="status" class="status" role="status" aria-live="polite">O áudio fica neste dispositivo.</p>
+  </section>
+  <footer><p>Inspirado na era 16-bit. O efeito não recria a música em MIDI nem emula um chip específico.</p><p>RetroBit Lab / HTML, CSS e Web Audio</p></footer>
+</main>
+<script>const presets = {
+  console: { name: 'Console 16-bit', rate: 22050, depth: 12, lowpass: 7600, drive: 1.15, stereo: .85, detail: 'Agudos mais suaves e textura leve.' },
+  portable: { name: 'Portátil', rate: 11025, depth: 8, lowpass: 3900, drive: 1.25, stereo: 0, detail: 'Mono, som compacto e granulação visível.' },
+  arcade: { name: 'Fliperama', rate: 16000, depth: 10, lowpass: 6200, drive: 1.65, stereo: .65, detail: 'Mais impacto e saturação.' }
+};
+const mix = (a,b,t) => a+(b-a)*t;
+const cap = (x,l,h) => Math.min(h, Math.max(l,x));
+
+function renderRetro(channels, sampleRate, key, amount = .8) {
+  const p = presets[key];
+  if (!p || !Number.isFinite(sampleRate) || sampleRate <= 0 || !channels.length ||
+      channels.length > 2 || !channels[0].length ||
+      channels.some(c => c.length !== channels[0].length)) throw new RangeError('Áudio ou preset inválido');
+  amount = cap(Number.isFinite(amount) ? amount : .8, 0, 1);
+  if (!amount) return channels.map(c => new Float32Array(c));
+  const target = Math.min(p.rate, sampleRate);
+  const alpha = 1-Math.exp(-2 * Math.PI * Math.min(p.lowpass, sampleRate * .42) / sampleRate);
+  const steps = 2 ** (p.depth-1);
+  const out = channels.map(c => new Float32Array(c.length));
+  const [a,b=a] = channels;
+  let lo = 0, ro = 0, lHold = 0, rHold = 0, phase = sampleRate;
+  const drive = Math.tanh(p.drive);
+  for (let i=0; i<a.length; i++) {
+    const left = a[i], right = b[i], mid = (left+right)*.5, side = (left-right)*.5*p.stereo;
+    lo += alpha*(mid+side-lo); ro += alpha*(mid-side-ro);
+    if (phase >= sampleRate) {
+      phase -= sampleRate;
+      lHold = Math.round(Math.tanh(lo*p.drive)/drive*steps)/steps;
+      rHold = Math.round(Math.tanh(ro*p.drive)/drive*steps)/steps;
+    }
+    phase += target;
+    out[0][i] = cap(mix(left,lHold,amount),-1,1);
+    if (out[1]) out[1][i] = cap(mix(right,rHold,amount),-1,1);
+  }
+  return out;
+}
+
+function encodeWav16(channels, sampleRate) {
+  const n=channels.length, frames=channels[0]?.length;
+  if (!frames || n<1 || n>2 || !Number.isInteger(sampleRate) || sampleRate<=0 ||
+      channels.some(x=>x.length!==frames) || frames*n*2 > 0xffffffff-36 ||
+      sampleRate*n*2 > 0xffffffff) throw new RangeError('Áudio inválido para WAV');
+  const size=frames*n*2, buf=new ArrayBuffer(44+size), v=new DataView(buf);
+  const ascii=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i));};
+  ascii(0,'RIFF'); v.setUint32(4,size+36,true); ascii(8,'WAVE'); ascii(12,'fmt ');
+  v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,n,true);
+  v.setUint32(24,sampleRate,true); v.setUint32(28,sampleRate*n*2,true);
+  v.setUint16(32,n*2,true); v.setUint16(34,16,true); ascii(36,'data'); v.setUint32(40,size,true);
+  for(let i=0,k=44;i<frames;i++) for(const c of channels) {
+    const f=cap(c[i],-1,1); v.setInt16(k,Math.round(f*(f<0?32768:32767)),true); k+=2;
+  }
+  return buf;
+}
+
+function demo(sampleRate) {
+  const melody=[72,76,79,83,81,79,76,74,72,76,79,84,83,79,76,71];
+  const a=new Float32Array(Math.round(sampleRate*4)), b=new Float32Array(a.length);
+  const hz=n=>440*2**((n-69)/12);
+  for(let i=0;i<a.length;i++){
+    const t=i/sampleRate, k=Math.floor(t*4), u=t-k/4;
+    const f=hz(melody[k]??72), bass=hz([48,45,41,43][Math.floor(k/4)]??48);
+    const env=Math.min(1,u*260)*Math.exp(-u*10)*Math.min(1,(.25-u)*240);
+    const lead=.41*env*Math.sin(2*Math.PI*f*t), low=.19*env*Math.sin(2*Math.PI*bass*t);
+    a[i]=lead+low; b[i]=lead*.8+low+.05*env*Math.sin(4*Math.PI*f*t);
+  }
+  return [a,b];
+}
+
+const get=id=>document.getElementById(id);
+const file=get('file'), drop=get('drop'), presetGroup=get('presets'), orig=get('original'), fx=get('processed');
+const slider=get('amount'), convert=get('convert'), save=get('save'), status=get('status');
+const ctxType=window.AudioContext || window.webkitAudioContext;
+let ctx, input, preset='console', originalUrl, resultUrl, counter=0, working=false;
+const announce=(msg,error=false)=>{status.textContent=msg;status.classList.toggle('error',error);};
+function audioContext(){
+  if (!ctxType) throw new Error('Este navegador não oferece suporte a Web Audio.');
+  return ctx??=new ctxType();
+}
+function stop(el){el.pause();el.removeAttribute('src');el.load();el.hidden=true;}
+function clearResult(){
+  if(resultUrl) URL.revokeObjectURL(resultUrl);
+  resultUrl=undefined; stop(fx); save.hidden=true; save.removeAttribute('href'); get('fx-empty').hidden=false;
+}
+function draw(data,color){
+  const canvas=get('wave'), g=canvas.getContext('2d');
+  const w=canvas.width,h=canvas.height;
+  g.clearRect(0,0,w,h);
+  g.beginPath();g.strokeStyle=color;g.lineWidth=2.7;
+  for(let x=0;x<w;x+=4){
+    let v=0;
+    if(data) {
+      const first=Math.floor(x/w*data.length), end=Math.floor((x+4)/w*data.length);
+      for(let k=first;k<end;k+=Math.max(1,Math.ceil((end-first)/50)))v=Math.max(v,Math.abs(data[k]));
+    } else v=.13+.29*Math.sin(x/71)**2+.12*Math.sin(x/12)**2;
+    const amp=Math.min(1,v)*h*.44;
+    g.moveTo(x,h*.5-amp);g.lineTo(x,h*.5+amp);
+  }
+  g.stroke();
+}
+function setInput(channels,rate,name,url){
+  if(originalUrl) URL.revokeObjectURL(originalUrl);
+  originalUrl=url; clearResult();
+  input={channels,rate,name}; orig.src=url; orig.hidden=false;get('orig-empty').hidden=true;
+  convert.disabled=false; get('meta').textContent=name+' · '+(channels[0].length/rate).toLocaleString('pt-BR',{maximumFractionDigits:1})+' s';
+  draw(channels[0],'#8cdfeb'); announce('Áudio carregado. Escolha um estilo e gere a versão retrô.');
+}
+async function openFile(chosen){
+  if(!chosen)return;
+  const ticket=++counter;
+  working=false; convert.disabled=true;
+  if(!chosen.size || chosen.size>32_000_000) {
+    convert.disabled=!input;announce('Escolha um arquivo de áudio de até 32 MB.',true);return;
+  }
+  announce('Carregando o áudio…');
+  try{
+    const context=audioContext();
+    const buf=await context.decodeAudioData(await chosen.arrayBuffer());
+    if(ticket!==counter)return;
+    if(buf.duration>180) throw new Error('O áudio precisa ter até 3 minutos.');
+    const channels=Array.from({length:Math.min(buf.numberOfChannels,2)},(_,i)=>buf.getChannelData(i));
+    // Listen to the same decoded channels that go into the effect.
+    const original=URL.createObjectURL(new Blob([encodeWav16(channels,buf.sampleRate)],{type:'audio/wav'}));
+    setInput(channels,buf.sampleRate,chosen.name,original);
+    if(buf.numberOfChannels>2)announce('Áudio carregado. Em arquivos multicanal, apenas os dois primeiros canais são usados.');
+  }catch(e){
+    if(ticket!==counter)return;
+    convert.disabled=!input;
+    announce(e?.name==='EncodingError'?'Não consegui abrir esse arquivo. Tente WAV ou MP3.':(e?.message || 'Não consegui abrir esse áudio.'),true);
+  }
+}
+file.addEventListener('change',()=>{openFile(file.files[0]);file.value='';});
+for(const event of ['dragover','dragenter'])drop.addEventListener(event,e=>{e.preventDefault();drop.classList.add('over');});
+drop.addEventListener('dragleave',()=>drop.classList.remove('over'));
+drop.addEventListener('drop',e=>{e.preventDefault();drop.classList.remove('over');openFile(e.dataTransfer.files[0]);});
+window.addEventListener('dragover',e=>{if(Array.from(e.dataTransfer.types).includes('Files'))e.preventDefault();});
+window.addEventListener('drop',e=>{if(e.dataTransfer.files.length)e.preventDefault();});
+get('demo').addEventListener('click',()=>{
+  ++counter; working=false;
+  try{
+    const rate=audioContext().sampleRate, data=demo(rate);
+    const url=URL.createObjectURL(new Blob([encodeWav16(data,rate)],{type:'audio/wav'}));
+    setInput(data,rate,'Demo RetroBit Lab.wav',url);
+  }catch(e){convert.disabled=!input;announce(e.message,true);}
+});
+function selection(){
+  get('presetinfo').textContent=presets[preset].detail;
+  for(const btn of presetGroup.children) btn.setAttribute('aria-pressed',String(btn.dataset.key===preset));
+}
+function invalidate(){
+  ++counter; working=false; convert.disabled=!input;
+  if(resultUrl){clearResult();draw(input.channels[0],'#8cdfeb');announce('Efeito alterado. Gere uma nova versão.');}
+}
+for(const [key,value] of Object.entries(presets)){
+  const btn=document.createElement('button');btn.type='button';btn.dataset.key=key;btn.textContent=value.name;
+  btn.addEventListener('click',()=>{if(key===preset)return;preset=key;selection();if(!convert.disabled||working)invalidate();});
+  presetGroup.append(btn);
+}
+selection();
+slider.addEventListener('input',()=>{
+  get('meter').value=slider.value+'%';if(!convert.disabled||working)invalidate();
+});
+convert.addEventListener('click',async()=>{
+  if(!input||working)return;
+  const ticket=++counter, amount=Number(slider.value)/100, chosen=preset;
+  working=true;convert.disabled=true;clearResult();announce('Gerando versão retrô…');
+  await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
+  if(ticket!==counter)return;
+  try{
+    const data=renderRetro(input.channels,input.rate,chosen,amount);
+    resultUrl=URL.createObjectURL(new Blob([encodeWav16(data,input.rate)],{type:'audio/wav'}));
+    fx.src=resultUrl;fx.hidden=false;get('fx-empty').hidden=true;
+    save.href=resultUrl;save.download=(input.name.replace(/\.[^.]+$/,'')||'audio')+'-retrobit.wav';save.hidden=false;
+    draw(data[0],'#c4ff79');announce('Versão retrô pronta. Ouça e baixe o WAV.');
+  }catch(e){announce(e.message||'Não foi possível converter o áudio.',true);}
+  finally{working=false;convert.disabled=!input;}
+});
+orig.addEventListener('play',()=>fx.pause());
+fx.addEventListener('play',()=>orig.pause());
+draw(null,'#8cdfeb');
+</script>
+</body></html>
